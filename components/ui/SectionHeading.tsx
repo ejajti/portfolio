@@ -26,7 +26,7 @@ export default function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignClasses}`}>
       {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand">
           {eyebrow}
         </p>
       ) : null}

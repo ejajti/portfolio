@@ -39,7 +39,7 @@ export default function MobileNav() {
         aria-controls="mobilni-meni"
         aria-label={open ? "Zatvori meni" : "Otvori meni"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-foreground/15 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-strong text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <svg
           aria-hidden="true"
@@ -61,7 +61,7 @@ export default function MobileNav() {
         <nav
           id="mobilni-meni"
           aria-label="Mobilna navigacija"
-          className="absolute inset-x-0 top-full z-20 border-b border-foreground/10 bg-background px-6 py-4 shadow-lg"
+          className="absolute inset-x-0 top-full z-20 border-b border-border bg-background px-6 py-4 shadow-menu"
         >
           <ul className="flex flex-col gap-1">
             {navLinks.map((link, index) => (
@@ -70,7 +70,7 @@ export default function MobileNav() {
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {link.label}
                 </Link>

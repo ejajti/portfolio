@@ -86,7 +86,7 @@ export default function OMeniPage() {
           {vestine.map((vestina) => (
             <li
               key={vestina}
-              className="rounded-full bg-foreground/5 px-3 py-1.5 text-sm font-medium text-foreground/80"
+              className="rounded-full bg-surface border border-border px-3 py-1.5 text-sm font-medium text-foreground/80"
             >
               {vestina}
             </li>

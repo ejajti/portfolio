@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import Button from "@/components/ui/Button";
 import { posaljiPoruku } from "@/app/kontakt/actions";
 import { TIPOVI_INTERESOVANJA } from "@/lib/types";
 import type { KontaktFormState } from "@/lib/types";
@@ -15,21 +16,16 @@ function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <button
-      type="submit"
-      disabled={pending}
-      aria-busy={pending}
-      className="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background) focus-visible:ring-blue-500 disabled:opacity-50"
-    >
+    <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
       {pending ? "Slanje u toku…" : "Pošaljite poruku"}
-    </button>
+    </Button>
   );
 }
 
 const inputClasses =
-  "mt-1 w-full rounded-md border border-foreground/20 bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
+  "mt-1 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-const errorClasses = "mt-1 text-sm text-red-600 dark:text-red-400";
+const errorClasses = "mt-1 text-sm text-error";
 
 /** Kontakt forma — koristi useActionState da prikaže greške i status slanja. */
 export default function ContactForm() {
@@ -44,8 +40,8 @@ export default function ContactForm() {
           state.message
             ? `rounded-md px-4 py-3 text-sm ${
                 state.success
-                  ? "bg-green-600/10 text-green-700 dark:text-green-400"
-                  : "bg-red-600/10 text-red-700 dark:text-red-400"
+                  ? "bg-success-soft text-success"
+                  : "bg-error-soft text-error"
               }`
             : undefined
         }
@@ -110,7 +106,7 @@ export default function ContactForm() {
                 name="tip_interesovanja"
                 value={tip.value}
                 required
-                className="h-4 w-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="h-4 w-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-describedby={
                   state.errors?.tip_interesovanja ? "tip-greska" : undefined
                 }

@@ -6,7 +6,7 @@ export default function Footer() {
   const godina = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-foreground/10 bg-background">
+    <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 text-sm text-foreground/70 sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {godina} Ime Prezime. Sva prava zadržana.</p>
 
@@ -16,7 +16,7 @@ export default function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="rounded-md underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="rounded-md underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {link.label}
                 </Link>

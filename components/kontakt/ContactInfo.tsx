@@ -18,7 +18,7 @@ export default function ContactInfo() {
           <dd className="mt-1">
             <a
               href={`mailto:${KONTAKT_EMAIL}`}
-              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {KONTAKT_EMAIL}
             </a>
