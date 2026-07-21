@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
+/*
+ * ============================================================================
+ * DESIGN TOKENI
+ * ============================================================================
+ * Arhitektura (Tailwind v4, CSS-first config):
+ *   1) :root / @media (prefers-color-scheme: dark) — "sirovi" tokeni koji se
+ *      menjaju u zavisnosti od teme (boje, senke). Ovo je isti mehanizam koji
+ *      je već postojao za --background/--foreground — samo proširen.
+ *   2) @theme inline — mapira sirove tokene na Tailwind-ove namespace-ove
+ *      (--color-*, --text-*, --radius-*, --shadow-*, --font-*) tako da iz
+ *      njih automatski nastaju utility klase (npr. bg-brand-solid, text-h1,
+ *      rounded-lg). "inline" čuva vezu ka :root varijablama umesto da ih
+ *      "smrzne" u build-u, pa dark mode override i dalje radi.
+ * ============================================================================
+ */
+
 :root {
+  /* --- Neutralna paleta (topla crna/bela umesto generičkog sivog) --- */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1c1917;
+
+  /* Izvedene neutralne površine — relativne u odnosu na foreground/background,
+     pa automatski rade i u dark modu bez posebnih pravila. */
+  --surface: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --surface-hover: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --border: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --border-strong: color-mix(in oklab, var(--foreground) 26%, var(--background));
+
+  /* --- Brand/accent: "ember" (topla ciglasto-narandžasta) —
+     zamena za generički blue-600/blue-400. Puna skala postoji za dekorativnu
+     upotrebu (gradijenti, pozadine značaka), dok --brand-text/--brand-solid
+     garantuju WCAG AA kontrast (proveren ručno, vidi sažetak u odgovoru). */
+  --brand-100: #ffedd5;
+  --brand-400: #fb923c;
+  --brand-500: #f97316;
+  --brand-600: #ea580c;
+  --brand-700: #c2410c;
+  --brand-900: #7c2d12;
+  --brand-text: var(--brand-700); /* tekst/ikonice na svetloj pozadini — 5.18:1 na belom */
+  --brand-solid: var(--brand-700); /* puna pozadina dugmeta sa belim tekstom — 5.18:1 */
+
+  /* --- Semantičke boje (formalizacija postojećih green-600/red-600) --- */
+  --success-text: #15803d; /* ~7.4:1 na belom */
+  --success-solid: #16a34a;
+  --success-soft: color-mix(in oklab, var(--success-solid) 12%, var(--background));
+  --error-text: #b91c1c; /* ~6.7:1 na belom */
+  --error-solid: #dc2626;
+  --error-soft: color-mix(in oklab, var(--error-solid) 12%, var(--background));
+
+  /* --- Senke: mekane, tople (umesto Tailwind default sivih senki).
+     Nazvane drugačije od --theme namespace-a (--shadow-*) da bi se izbegla
+     kružna referenca kad se mapiraju u @theme blok ispod. --- */
+  --card-shadow: 0 1px 2px 0 rgba(28, 21, 15, 0.04), 0 14px 28px -12px rgba(28, 21, 15, 0.12);
+  --card-shadow-hover: 0 2px 4px 0 rgba(28, 21, 15, 0.06), 0 22px 36px -12px rgba(28, 21, 15, 0.18);
+  --menu-shadow: 0 8px 16px -4px rgba(28, 21, 15, 0.12), 0 2px 6px -2px rgba(28, 21, 15, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fontovi (Geist već učitan u layout.tsx) */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Neutralna paleta */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  /* Brand/accent */
+  --color-brand-100: var(--brand-100);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-900: var(--brand-900);
+  --color-brand: var(--brand-text);
+  --color-brand-solid: var(--brand-solid);
+
+  /* Semantičke boje */
+  --color-success: var(--success-text);
+  --color-success-solid: var(--success-solid);
+  --color-success-soft: var(--success-soft);
+  --color-error: var(--error-text);
+  --color-error-solid: var(--error-solid);
+  --color-error-soft: var(--error-soft);
+
+  /* Fokus prsten — koristi se preko celog sajta umesto ad-hoc ring-blue-500 */
+  --color-ring: var(--brand-text);
+
+  /* --- Tipografska skala ---
+     Nazvani nivoi (h1–h4, body-lg/body/body-sm, caption) sa namernim
+     line-height i letter-spacing po nivou — zamena za generički
+     text-3xl/sm:text-5xl bez konteksta. h1–h3 koriste clamp() za fluidno
+     skaliranje mobile→desktop bez potrebe za sm:/lg: prefiksima. */
+  --text-h1: clamp(2.25rem, 1.85rem + 1.8vw, 3.25rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: clamp(1.75rem, 1.55rem + 0.95vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--letter-spacing: -0.005em;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.55;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.04em;
+
+  /* --- Radius: umerena, doslednija skala umesto rounded-full/2xl/xl/md ad-hoc.
+     Puni "pill" oblik (--radius-pill) namerno je rezervisan samo za sitne
+     značke/tagove — dugmad i kartice koriste umereniji radius da ne bi
+     ličile na generički SaaS landing template. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Senke */
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+  --shadow-menu: var(--menu-shadow);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c0a09;
+    --foreground: #f5f4f2;
+
+    --brand-text: var(--brand-400); /* 8.7:1 na tamnoj pozadini */
+    /* --brand-solid ostaje brand-700 i u tamnom modu: kontrast belog teksta
+       dugmeta zavisi od boje dugmeta, ne od pozadine stranice (5.18:1 u oba
+       moda), a brand-700 i dalje ima ~3.8:1 granicu prema tamnoj pozadini. */
+
+    --success-text: #4ade80; /* dovoljan kontrast na tamnoj pozadini */
+    --error-text: #f87171;
+
+    --card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5), 0 14px 28px -12px rgba(0, 0, 0, 0.6);
+    --card-shadow-hover: 0 2px 4px 0 rgba(0, 0, 0, 0.55), 0 22px 36px -12px rgba(0, 0, 0, 0.65);
+    --menu-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.55), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }

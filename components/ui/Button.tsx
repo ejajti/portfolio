@@ -4,13 +4,11 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 type Variant = "primary" | "secondary" | "link";
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background) focus-visible:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-body-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none";
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-foreground text-background hover:bg-foreground/85",
-  secondary:
-    "border border-foreground/20 text-foreground hover:bg-foreground/5",
+  primary: "bg-foreground text-background hover:bg-foreground/85",
+  secondary: "border border-border text-foreground hover:bg-surface-hover",
   link: "px-0 py-0 rounded-none text-foreground underline underline-offset-4 hover:no-underline",
 };
 
