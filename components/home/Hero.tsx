@@ -7,15 +7,16 @@ export default function Hero() {
       <div className="grid grid-cols-1 items-center gap-12 sm:grid-cols-2 sm:gap-8 lg:gap-16">
         <div>
           <p className="font-mono text-caption font-semibold uppercase text-brand">
-            Freelance razvoj web aplikacija
+            Mihajlo Stamenković — Junior Full-Stack Developer
           </p>
           <h1 className="mt-3 text-h1 font-semibold text-foreground">
-            Pravim brze, pouzdane i pristupačne web aplikacije za vaš biznis
+            Vodim vaš projekat od zahteva do produkcije — brzo, jasno i bez tehničkog žargona
           </h1>
           <p className="mt-5 max-w-xl text-body-lg text-foreground/70">
-            Radim sa klijentima i poslodavcima na razvoju sajtova i sistema
-            koji rešavaju konkretne probleme — od jednostavnih landing
-            stranica do aplikacija sa bazom podataka i formama za kontakt.
+            Samostalno razvijam web aplikacije i automatizujem poslovne
+            procese, uz direktnu komunikaciju sa klijentima koji nemaju
+            tehničko predznanje. Trenutno tražim i junior poziciju u timu sa
+            code review-om, uz freelance angažmane.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/kontakt" variant="primary">

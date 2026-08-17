@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ime Prezime — Freelance razvoj web aplikacija",
-    template: "%s — Ime Prezime",
+    default: "Mihajlo Stamenković — Junior Full-Stack Developer",
+    template: "%s — Mihajlo Stamenković",
   },
   description:
-    "Freelance razvoj web aplikacija: brze, pristupačne i bezbedne sajtove i sisteme za klijente i poslodavce.",
+    "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
 };
 
 export default function RootLayout({

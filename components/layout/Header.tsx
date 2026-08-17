@@ -7,12 +7,11 @@ export default function Header() {
   return (
     <header className="relative border-b border-border bg-background">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        {/* PLACEHOLDER: zameniti stvarnim imenom / logotipom. */}
         <Link
           href="/"
           className="rounded-md text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Ime Prezime
+          Mihajlo Stamenković
           <span className="sr-only"> — početna strana</span>
         </Link>
 

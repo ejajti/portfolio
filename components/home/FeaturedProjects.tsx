@@ -12,7 +12,7 @@ export default function FeaturedProjects() {
       <SectionHeading
         eyebrow="Portfolio"
         title="Neki od projekata na kojima sam radio"
-        description="Nekoliko primera koji pokazuju kako pristupam razvoju — od ideje do funkcionalne aplikacije."
+        description="Tri projekta koja pokazuju kako pristupam razvoju — od produkcionog sajta koji donosi rezervacije, preko automatizacije koja štedi vreme, do offline-first aplikacije."
       />
 
       <div className="mt-8">

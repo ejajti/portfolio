@@ -1,9 +1,7 @@
-/**
- * PLACEHOLDER kontakt podaci — zameniti stvarnim email-om, lokacijom i
- * (opciono) linkovima ka LinkedIn/GitHub profilima pre lansiranja sajta.
- */
-const KONTAKT_EMAIL = "kontakt@example.com";
-const LOKACIJA = "Srbija (rad na daljinu, dostupno i za lokalne klijente)";
+const KONTAKT_EMAIL = "mihajlo@stamenkovicc.com";
+const GITHUB_URL = "https://github.com/mihajloStamenkovic";
+const LINKEDIN_URL = "https://linkedin.com/in/mihajlo-stamenkovic";
+const LOKACIJA = "Beograd, Srbija (rad na daljinu i lokalno)";
 
 /** Statični kontakt podaci prikazani pored forme. */
 export default function ContactInfo() {
@@ -21,6 +19,32 @@ export default function ContactInfo() {
               className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {KONTAKT_EMAIL}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt className="font-medium text-foreground/60">GitHub</dt>
+          <dd className="mt-1">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              github.com/mihajloStamenkovic
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt className="font-medium text-foreground/60">LinkedIn</dt>
+          <dd className="mt-1">
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              linkedin.com/in/mihajlo-stamenkovic
             </a>
           </dd>
         </div>

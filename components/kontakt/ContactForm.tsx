@@ -59,6 +59,7 @@ export default function ContactForm() {
           type="text"
           required
           autoComplete="name"
+          placeholder="Petar Petrović"
           aria-invalid={Boolean(state.errors?.ime)}
           aria-describedby={state.errors?.ime ? "ime-greska" : undefined}
           className={inputClasses}
@@ -80,6 +81,7 @@ export default function ContactForm() {
           type="email"
           required
           autoComplete="email"
+          placeholder="petar@primer.com"
           aria-invalid={Boolean(state.errors?.email)}
           aria-describedby={state.errors?.email ? "email-greska" : undefined}
           className={inputClasses}
@@ -131,6 +133,7 @@ export default function ContactForm() {
           name="poruka"
           rows={5}
           required
+          placeholder="Opišite ukratko projekat ili poziciju za koju me kontaktirate..."
           aria-invalid={Boolean(state.errors?.poruka)}
           aria-describedby={state.errors?.poruka ? "poruka-greska" : undefined}
           className={inputClasses}

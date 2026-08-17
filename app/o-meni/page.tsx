@@ -5,36 +5,53 @@ import Card from "@/components/ui/Card";
 export const metadata: Metadata = {
   title: "O meni",
   description:
-    "Kratka biografija, iskustvo i veštine — upoznajte se sa načinom rada pre nego što se javite.",
+    "Mihajlo Stamenković — junior full-stack developer iz Beograda. Iskustvo, obrazovanje i veštine.",
 };
 
-/**
- * PLACEHOLDER SADRŽAJ: bio, iskustvo i veštine ispod su generički primer
- * teksta. Zameniti stvarnim podacima (godine iskustva, prethodni poslovi,
- * konkretne tehnologije) pre lansiranja sajta.
- */
 const iskustva = [
   {
-    naziv: "Freelance razvoj web aplikacija",
-    period: "2023 — danas",
+    naziv: "Freelance developer",
+    period: "2026 — danas",
     opis:
-      "Rad sa manjim i srednjim klijentima na razvoju sajtova, internih alata i sistema sa bazama podataka.",
+      "Samostalna delatnost u Beogradu. Razvoj web aplikacija za klijente, od dogovora oko zahteva do postavljanja aplikacije u produkciju.",
   },
   {
-    naziv: "Razvoj internih alata",
-    period: "2021 — 2023",
+    naziv: "XBP Global — softverski developer (praksa)",
+    period: "avgust 2025 — avgust 2026",
     opis:
-      "Izrada alata za praćenje procesa i automatizaciju svakodnevnih zadataka u timu.",
+      "Razvoj i održavanje produkcione Java/Java EE aplikacije u timu od sedam programera. Dijagnostika grešaka, učešće u code review-u, Maven/Gradle build i tehnička dokumentacija.",
+  },
+  {
+    naziv: "NovaDefense — junior SOC analitičar",
+    period: "oktobar 2024 — maj 2025",
+    opis:
+      "Trijaža bezbednosnih alarma na infrastrukturi od 1.000 uređaja, u proseku oko 30 alarma dnevno.",
   },
 ];
 
 const vestine = [
   "TypeScript",
-  "React / Next.js",
+  "JavaScript (ES6+)",
+  "Java",
+  "Python",
+  "SQL",
+  "HTML5 / CSS3",
+  "React 19 / Next.js (App Router)",
+  "React Router",
   "Tailwind CSS",
-  "PostgreSQL / Supabase",
-  "Pristupačnost (a11y)",
-  "Performanse i optimizacija",
+  "Framer Motion",
+  "PWA / Service Workers",
+  "Java EE",
+  "Node.js",
+  "PostgreSQL",
+  "IndexedDB (Dexie)",
+  "REST API",
+  "Git / GitHub Actions",
+  "Vite",
+  "Maven / Gradle",
+  "ESLint",
+  "Claude Code",
+  "Vercel / Netlify",
 ];
 
 export default function OMeniPage() {
@@ -47,11 +64,13 @@ export default function OMeniPage() {
           Biografija
         </h2>
         <p className="mt-3 text-base leading-relaxed text-foreground/70">
-          {/* PLACEHOLDER tekst — zameniti stvarnom biografijom. */}
-          Bavim se razvojem web aplikacija sa fokusom na jasan kod, dobre
-          performanse i pristupačnost za sve korisnike. Volim da radim sa
-          klijentima koji imaju konkretan problem i žele rešenje koje
-          funkcioniše dugoročno, a ne samo &ldquo;za sada&rdquo;.
+          Ja sam Mihajlo Stamenković, junior full-stack developer iz
+          Beograda. Samostalno vodim projekte od dogovora oko zahteva do
+          puštanja aplikacije u rad, i redovno komuniciram direktno sa
+          klijentima koji nemaju tehničko predznanje — trudim se da im
+          objasnim rešenje jasno, bez žargona. Trenutno tražim junior poziciju
+          u timu gde postoji code review, uz freelance angažmane koje već
+          vodim.
         </p>
       </section>
 
@@ -91,6 +110,38 @@ export default function OMeniPage() {
               {vestina}
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="obrazovanje-naslov" className="mt-10">
+        <h2 id="obrazovanje-naslov" className="text-xl font-semibold text-foreground">
+          Obrazovanje
+        </h2>
+        <Card className="mt-4">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-base font-semibold text-foreground">
+              Fakultet organizacionih nauka, Univerzitet u Beogradu
+            </h3>
+            <p className="text-sm text-foreground/50">diplomiram 2026.</p>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+            Osnovne akademske studije, smer Informacioni sistemi i
+            tehnologije.
+          </p>
+        </Card>
+      </section>
+
+      <section aria-labelledby="jezici-naslov" className="mt-10">
+        <h2 id="jezici-naslov" className="text-xl font-semibold text-foreground">
+          Jezici
+        </h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          <li className="rounded-full bg-surface border border-border px-3 py-1.5 text-sm font-medium text-foreground/80">
+            Srpski (maternji)
+          </li>
+          <li className="rounded-full bg-surface border border-border px-3 py-1.5 text-sm font-medium text-foreground/80">
+            Engleski (C1)
+          </li>
         </ul>
       </section>
     </div>

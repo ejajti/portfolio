@@ -8,19 +8,24 @@ interface Usluga {
 
 const usluge: Usluga[] = [
   {
-    naziv: "Web aplikacije",
+    naziv: "Izrada web sajtova i aplikacija",
     opis:
-      "Razvoj sajtova i aplikacija u Next.js-u — od prezentacionih stranica do sistema sa korisničkim nalozima i formama.",
+      "Razvoj sajtova i aplikacija u React-u i Next.js-u — od prezentacionih stranica do sistema sa formama i bazom podataka, prilagođenih za mobilne uređaje.",
   },
   {
-    naziv: "Baze podataka i backend",
+    naziv: "Automatizacija poslovnih procesa",
     opis:
-      "Modelovanje podataka, upiti i integracije (npr. Supabase) tako da aplikacija ostane brza i pouzdana i kad poraste broj korisnika.",
+      "Izrada alata koji ubrzavaju ponavljajuće administrativne zadatke — na primer, automatski prenos podataka iz izveštaja u Excel, umesto ručnog unosa.",
   },
   {
-    naziv: "Performanse i pristupačnost",
+    naziv: "Održavanje i unapređenje aplikacija",
     opis:
-      "Optimizacija brzine učitavanja i prilagođavanje sajta svim korisnicima, uključujući rad sa tastaturom i čitačima ekrana.",
+      "Dijagnostika grešaka, code review i dorada postojećih aplikacija, na osnovu iskustva rada u timu na produkcionoj Java/Java EE aplikaciji.",
+  },
+  {
+    naziv: "Offline-first i PWA aplikacije",
+    opis:
+      "Razvoj aplikacija koje rade i bez internet konekcije, uz lokalno čuvanje podataka i model podataka otporan na buduće izmene.",
   },
 ];
 
@@ -34,7 +39,7 @@ export default function ServicesOverview() {
         description="Fokusiram se na rešenja koja su jednostavna za održavanje i koja rade brzo, na svakom uređaju."
       />
 
-      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {usluge.map((usluga) => (
           <li key={usluga.naziv}>
             <Card className="h-full">

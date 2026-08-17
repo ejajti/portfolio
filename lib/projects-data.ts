@@ -1,12 +1,9 @@
 /**
- * PLACEHOLDER PODACI — statička lista primera projekata.
- *
- * Ovo su izmišljeni, ilustrativni projekti napravljeni da pokažu kako
- * izgleda grid/kartice na sajtu. Zameniti sa stvarnim projektima
- * (naziv, opis, stack, link) pre lansiranja sajta.
+ * Statička lista projekata prikazanih na sajtu (Početna — istaknuti projekti,
+ * i stranica /projekti — svi projekti).
  *
  * Nema dinamičkih [slug] stranica — svaki projekat vodi na spoljašnji
- * link (npr. live sajt ili GitHub repo) ili je bez linka dok se ne doda.
+ * link (live sajt ili GitHub repo) ili je bez linka dok se ne doda.
  */
 
 export interface Project {
@@ -21,39 +18,30 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "sistem-za-rezervacije",
-    naziv: "Sistem za rezervacije termina",
+    slug: "euro-travel",
+    naziv: "Euro Travel",
     opis:
-      "Web aplikacija koja malim uslužnim biznisima (frizerski saloni, ordinacije) omogućava da klijenti sami zakazuju termine online, uz automatske email podsetnike.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    link: null,
-    vizualOpis: "Ilustracija kalendara sa terminima za zakazivanje",
+      "Produkcioni sajt za prevoz putnika kombi vozilima, sa linijama između Srbije i pet susednih zemalja. Umesto klasične kontakt forme predložio sam i implementirao WhatsApp i Viber linkove sa unapred popunjenom porukom — brže i jednostavnije rešenje za korisnike koji rezervišu prevoz. Sadržaj ponude (linije, cene) izdvojen je u jedan izvorni fajl kako bi klijent bez tehničkog predznanja sam mogao da ga ažurira. Sajt danas donosi oko 15 rezervacija dnevno.",
+    stack: ["React 19", "Vite", "React Router", "Tailwind CSS", "Framer Motion", "Vercel"],
+    link: "https://eurotravel.rs",
+    vizualOpis: "Ilustracija kombi vozila na putu između gradova",
   },
   {
-    slug: "interni-alat-za-zalihe",
-    naziv: "Interni alat za praćenje zaliha",
+    slug: "automatizacija-evidencije-radnog-vremena",
+    naziv: "Automatizacija evidencije radnog vremena",
     opis:
-      "Interna aplikacija za manje magacine koja prati stanje zaliha u realnom vremenu, šalje upozorenja kada zalihe padnu ispod praga i generiše mesečne izveštaje.",
-    stack: ["Next.js", "PostgreSQL", "Tailwind CSS"],
+      "Desktop alat koji iz višestraničnih PDF izveštaja automatski upisuje dolaske i odlaske zaposlenih u Excel radnu svesku preko nativnog COM interfejsa, uz očuvanje postojećeg formatiranja i formula. Koristi se svakodnevno u produkciji i skratio je dnevni posao evidencije za 100 zaposlenih sa 45 na 3 minuta.",
+    stack: ["Python", "PySide6", "pywin32"],
     link: null,
-    vizualOpis: "Ilustracija tabele sa stanjem zaliha na magacinu",
+    vizualOpis: "Ilustracija PDF izveštaja koji se automatski prepisuje u Excel tabelu",
   },
   {
-    slug: "landing-stranica-lokalni-biznis",
-    naziv: "Landing stranica za lokalni biznis",
+    slug: "training-pal",
+    naziv: "Training Pal",
     opis:
-      "Brza, optimizovana landing stranica za lokalni restoran sa fokusom na performanse, SEO i konverziju posetilaca u rezervacije stola.",
-    stack: ["Next.js", "Tailwind CSS", "Vercel"],
-    link: null,
-    vizualOpis: "Ilustracija landing stranice restorana na mobilnom telefonu",
-  },
-  {
-    slug: "kontakt-i-crm-integracija",
-    naziv: "Kontakt forma sa CRM integracijom",
-    opis:
-      "Kontakt forma povezana sa bazom podataka i email notifikacijama, napravljena tako da tim za prodaju odmah dobije strukturisane upite sa sajta.",
-    stack: ["Next.js", "Supabase", "Resend"],
-    link: null,
-    vizualOpis: "Ilustracija forme za kontakt koja šalje poruku u bazu podataka",
+      "Offline-first PWA aplikacija za praćenje treninga u teretani. Tipizirani model podataka osmišljen je tako da izmena šablona treninga ne utiče na već zabeleženu istoriju. Aplikacija ima režim treninga uživo sa tajmerom, praćenje RIR vrednosti (mera intenziteta seta) i predloge za progresivno opterećenje.",
+    stack: ["React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "Workbox"],
+    link: "https://github.com/mihajloStamenkovic/Training-pal",
+    vizualOpis: "Ilustracija mobilnog telefona sa tajmerom treninga i listom setova",
   },
 ];

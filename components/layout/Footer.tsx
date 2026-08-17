@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 text-sm text-foreground/70 sm:flex-row sm:items-center sm:justify-between">
-        <p>&copy; {godina} Ime Prezime. Sva prava zadržana.</p>
+        <p>&copy; {godina} Mihajlo Stamenković. Sva prava zadržana.</p>
 
         <nav aria-label="Navigacija u podnožju">
           <ul className="flex flex-wrap gap-x-4 gap-y-2">

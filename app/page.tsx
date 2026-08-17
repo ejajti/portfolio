@@ -5,9 +5,9 @@ import FeaturedProjects from "@/components/home/FeaturedProjects";
 import CtaSection from "@/components/home/CtaSection";
 
 export const metadata: Metadata = {
-  title: "Freelance razvoj web aplikacija",
+  title: "Junior Full-Stack Developer",
   description:
-    "Freelance razvoj web aplikacija: brze, pristupačne i bezbedne sajtove i sisteme za klijente i poslodavce.",
+    "Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija. Junior full-stack developer iz Beograda, otvoren za posao i freelance projekte.",
 };
 
 export default function Home() {

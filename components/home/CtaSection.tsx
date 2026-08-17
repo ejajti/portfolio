@@ -10,7 +10,7 @@ export default function CtaSection() {
             Imate ideju za projekat?
           </h2>
           <p className="mt-2 max-w-md text-foreground/70">
-            Popunite kratku formu i javiću vam se u najkraćem roku sa
+            Popunite kratku formu i javiću vam se u roku od 1-2 radna dana sa
             predlogom kako da krenemo.
           </p>
         </div>
