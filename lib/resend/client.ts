@@ -14,15 +14,8 @@ export function createResendClient() {
   return new Resend(apiKey);
 }
 
-/**
- * PLACEHOLDER: Resend nalog bez verifikovanog domena može da šalje samo
- * sa "onboarding@resend.dev" adrese. Kada se verifikuje pravi domen
- * (npr. kontakt@tvoj-domen.rs), zameniti ovu vrednost.
- */
-export const RESEND_FROM_ADDRESS = "Portfolio kontakt <onboarding@resend.dev>";
+/** Verifikovan domen: stamenkovicc.com. */
+export const RESEND_FROM_ADDRESS = "Portfolio kontakt <kontakt@stamenkovicc.com>";
 
-/**
- * PLACEHOLDER: adresa na koju stižu notifikacije o novim porukama.
- * Zameniti pravom email adresom vlasnika sajta.
- */
+/** Adresa na koju stižu notifikacije o novim porukama. */
 export const RESEND_TO_ADDRESS = "mihajlo28122002@gmail.com";

@@ -35,11 +35,11 @@ export default function ContactForm() {
     <form action={formAction} noValidate className="flex flex-col gap-5">
       <div
         aria-live="polite"
-        role={state.message && !state.success ? "alert" : undefined}
+        role={state.message && !(state.success && state.emailSent) ? "alert" : undefined}
         className={
           state.message
             ? `rounded-md px-4 py-3 text-sm ${
-                state.success
+                state.success && state.emailSent
                   ? "bg-success-soft text-success"
                   : "bg-error-soft text-error"
               }`

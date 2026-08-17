@@ -52,22 +52,40 @@ export async function posaljiPoruku(
     };
   }
 
+  let emailSent = false;
+
   try {
     const resend = createResendClient();
-    await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: RESEND_FROM_ADDRESS,
       to: RESEND_TO_ADDRESS,
       replyTo: values.email,
       subject: `Nova poruka sa sajta — ${values.ime}`,
       text: `Ime: ${values.ime}\nEmail: ${values.email}\nTip interesovanja: ${values.tip_interesovanja}\n\nPoruka:\n${values.poruka}`,
     });
+
+    // Resend SDK ne baca izuzetak na API greške (npr. neverifikovan domen,
+    // pogrešan "from", loš API ključ) — grešku vraća kao `error` polje u
+    // rezolvovanom odgovoru, pa se mora eksplicitno proveriti.
+    if (error) {
+      console.error(
+        "Resend API greška pri slanju notifikacije:",
+        JSON.stringify(error, null, 2)
+      );
+    } else {
+      emailSent = true;
+      console.log("Resend notifikacija poslata, id:", data?.id);
+    }
   } catch (error) {
     // Ne-fatalna greška — poruka je već sačuvana u bazi.
-    console.error("Greška pri slanju email notifikacije preko Resend-a:", error);
+    console.error("Neočekivana greška pri slanju email notifikacije preko Resend-a:", error);
   }
 
   return {
     success: true,
-    message: "Hvala! Poruka je uspešno poslata — javiću vam se uskoro.",
+    emailSent,
+    message: emailSent
+      ? "Hvala! Poruka je uspešno poslata — javiću vam se uskoro."
+      : "Poruka je primljena i sačuvana, ali obaveštenje mejlom trenutno nije moglo da se pošalje. Javiću vam se čim primetim poruku — po potrebi mi pišite direktno na email.",
   };
 }

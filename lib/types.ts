@@ -39,4 +39,6 @@ export interface KontaktFormState {
   success: boolean;
   message: string;
   errors?: KontaktFormErrors;
+  /** Da li je email notifikacija uspešno poslata (relevantno samo kad je success === true). */
+  emailSent?: boolean;
 }
