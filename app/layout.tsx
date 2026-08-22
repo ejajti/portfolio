@@ -15,12 +15,50 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://stamenkovicc.com"),
   title: {
     default: "Mihajlo Stamenković — Junior Full-Stack Developer",
     template: "%s — Mihajlo Stamenković",
   },
   description:
     "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
+  openGraph: {
+    type: "website",
+    locale: "sr_RS",
+    siteName: "Mihajlo Stamenković",
+    url: "https://stamenkovicc.com",
+    title: "Mihajlo Stamenković — Junior Full-Stack Developer",
+    description:
+      "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mihajlo Stamenković — Junior Full-Stack Developer",
+    description:
+      "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Mihajlo Stamenković",
+  jobTitle: "Junior Full-Stack Developer",
+  url: "https://stamenkovicc.com",
+  email: "mailto:mihajlo@stamenkovicc.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Beograd",
+    addressCountry: "RS",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Fakultet organizacionih nauka, Univerzitet u Beogradu",
+  },
+  sameAs: [
+    "https://github.com/mihajloStamenkovic",
+    "https://linkedin.com/in/mihajlo-stamenkovic",
+  ],
 };
 
 export default function RootLayout({
@@ -34,6 +72,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

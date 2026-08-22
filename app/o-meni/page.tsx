@@ -6,6 +6,28 @@ export const metadata: Metadata = {
   title: "O meni",
   description:
     "Mihajlo Stamenković — junior full-stack developer iz Beograda. Iskustvo, obrazovanje i veštine.",
+  alternates: {
+    canonical: "/o-meni",
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Početna",
+      item: "https://stamenkovicc.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "O meni",
+      item: "https://stamenkovicc.com/o-meni",
+    },
+  ],
 };
 
 const iskustva = [
@@ -57,6 +79,10 @@ const vestine = [
 export default function OMeniPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <SectionHeading as="h1" title="O meni" />
 
       <section aria-labelledby="biografija-naslov" className="mt-8">

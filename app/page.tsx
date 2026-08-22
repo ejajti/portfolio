@@ -5,14 +5,29 @@ import FeaturedProjects from "@/components/home/FeaturedProjects";
 import CtaSection from "@/components/home/CtaSection";
 
 export const metadata: Metadata = {
-  title: "Junior Full-Stack Developer",
+  title: "Junior Full-Stack Developer u Beogradu",
   description:
-    "Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija. Junior full-stack developer iz Beograda, otvoren za posao i freelance projekte.",
+    "Junior full-stack developer iz Beograda. Izrada sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa. Otvoren za posao i freelance.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Mihajlo Stamenković",
+  url: "https://stamenkovicc.com",
+  inLanguage: "sr-RS",
 };
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       <Hero />
       <ServicesOverview />
       <FeaturedProjects />
