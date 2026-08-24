@@ -11,6 +11,52 @@ export const metadata: Metadata = {
   },
 };
 
+const faq = [
+  {
+    pitanje: "Ko je Mihajlo Stamenković?",
+    odgovor:
+      "Mihajlo Stamenković je junior full-stack developer iz Beograda. Samostalno vodi projekte od dogovora oko zahteva do puštanja aplikacije u rad i redovno komunicira direktno sa klijentima bez tehničkog predznanja.",
+  },
+  {
+    pitanje: "Čime se bavi Mihajlo Stamenković?",
+    odgovor:
+      "Mihajlo Stamenković se bavi izradom web sajtova i aplikacija u React-u i Next.js-u, kao i automatizacijom poslovnih procesa i održavanjem postojećih aplikacija. Trenutno kombinuje freelance angažmane sa traženjem junior pozicije u timu gde postoji code review.",
+  },
+  {
+    pitanje: "Koje tehnologije koristi Mihajlo Stamenković?",
+    odgovor:
+      "Mihajlo Stamenković koristi TypeScript, JavaScript, React 19 i Next.js (App Router) kao osnovu za frontend razvoj, uz Tailwind CSS i Framer Motion za dizajn i animacije. Takođe radi sa Java-om, Java EE, Python-om, Node.js-om, PostgreSQL bazom i REST API-jima.",
+  },
+  {
+    pitanje: "Kakvo iskustvo ima Mihajlo Stamenković?",
+    odgovor:
+      "Mihajlo Stamenković trenutno radi kao freelance developer u Beogradu, gde samostalno vodi razvoj web aplikacija za klijente. Ranije je radio kao softverski developer na praksi u XBP Global-u, na produkcionoj Java/Java EE aplikaciji u timu od sedam programera, a pre toga kao junior SOC analitičar u NovaDefense-u.",
+  },
+  {
+    pitanje: "Da li je Mihajlo Stamenković dostupan za posao ili freelance?",
+    odgovor:
+      "Mihajlo Stamenković je dostupan i za posao i za freelance angažmane. Trenutno traži junior poziciju u timu gde postoji code review, uz freelance projekte koje već vodi.",
+  },
+  {
+    pitanje: "Kako se stupa u kontakt sa Mihajlom Stamenkovićem?",
+    odgovor:
+      "Mihajlo Stamenković se najlakše kontaktira putem email adrese mihajlo@stamenkovicc.com ili kontakt forme na stranici Kontakt. Dostupan je i na GitHub-u i LinkedIn-u, a odgovara u roku od 1–2 radna dana.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((stavka) => ({
+    "@type": "Question",
+    name: stavka.pitanje,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: stavka.odgovor,
+    },
+  })),
+};
+
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -82,6 +128,10 @@ export default function OMeniPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <SectionHeading as="h1" title="O meni" />
 
@@ -169,6 +219,24 @@ export default function OMeniPage() {
             Engleski (C1)
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="faq-naslov" className="mt-10">
+        <h2 id="faq-naslov" className="text-xl font-semibold text-foreground">
+          Često postavljana pitanja
+        </h2>
+        <dl className="mt-4 flex flex-col gap-4">
+          {faq.map((stavka) => (
+            <Card key={stavka.pitanje}>
+              <dt className="text-base font-semibold text-foreground">
+                {stavka.pitanje}
+              </dt>
+              <dd className="mt-2 text-sm leading-relaxed text-foreground/70">
+                {stavka.odgovor}
+              </dd>
+            </Card>
+          ))}
+        </dl>
       </section>
     </div>
   );
