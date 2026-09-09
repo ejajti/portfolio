@@ -7,7 +7,7 @@
 - Ton: jasan, profesionalan, bez žargona. Piši tako da netehnička osoba (klijent, HR) razume vrednost, bez žrtvovanja preciznosti za tehničku publiku.
 
 ## Stack
-- Next.js 14+ App Router, TypeScript, Tailwind, Supabase, Resend, Vercel.
+- Next.js 14+ App Router, TypeScript, Tailwind, Resend, Vercel.
 - Model za sve AI pozive u projektu: isključivo `claude-sonnet-5`, fiksirano (ne menjati, ne praviti izbor modela konfigurabilnim).
 
 ## Arhitektura komponenti

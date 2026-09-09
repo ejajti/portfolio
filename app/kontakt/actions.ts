@@ -1,6 +1,5 @@
 "use server";
 
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createResendClient, RESEND_FROM_ADDRESS, RESEND_TO_ADDRESS } from "@/lib/resend/client";
 import { validateKontaktForm, hasErrors } from "@/lib/validation";
 import type { KontaktFormState } from "@/lib/types";
@@ -8,9 +7,10 @@ import type { KontaktFormState } from "@/lib/types";
 /**
  * Server Action za kontakt formu.
  * 1. Validira polja.
- * 2. Upisuje poruku u Supabase tabelu `poruke`.
- * 3. Šalje email notifikaciju preko Resend-a (best-effort — ako ovaj korak
- *    ne uspe, korisniku i dalje javljamo uspeh jer je poruka već sačuvana).
+ * 2. Šalje poruku kao email notifikaciju preko Resend-a.
+ *
+ * Email je jedini zapis dolazne poruke, pa je slanje obavezan korak — ako
+ * ne uspe, korisniku vraćamo grešku da pokuša ponovo ili piše direktno.
  */
 export async function posaljiPoruku(
   _prevState: KontaktFormState,
@@ -26,33 +26,11 @@ export async function posaljiPoruku(
     };
   }
 
-  try {
-    const supabase = createSupabaseServerClient();
-    const { error } = await supabase.from("poruke").insert({
-      ime: values.ime,
-      email: values.email,
-      poruka: values.poruka,
-      tip_interesovanja: values.tip_interesovanja,
-    });
-
-    if (error) {
-      console.error("Greška pri upisu poruke u Supabase:", error);
-      return {
-        success: false,
-        message:
-          "Došlo je do greške prilikom slanja poruke. Pokušajte ponovo ili mi pišite direktno na email.",
-      };
-    }
-  } catch (error) {
-    console.error("Neočekivana greška pri upisu poruke:", error);
-    return {
-      success: false,
-      message:
-        "Došlo je do greške prilikom slanja poruke. Pokušajte ponovo ili mi pišite direktno na email.",
-    };
-  }
-
-  let emailSent = false;
+  const neuspeh: KontaktFormState = {
+    success: false,
+    message:
+      "Došlo je do greške prilikom slanja poruke. Pokušajte ponovo ili mi pišite direktno na email.",
+  };
 
   try {
     const resend = createResendClient();
@@ -69,23 +47,20 @@ export async function posaljiPoruku(
     // rezolvovanom odgovoru, pa se mora eksplicitno proveriti.
     if (error) {
       console.error(
-        "Resend API greška pri slanju notifikacije:",
+        "Resend API greška pri slanju poruke:",
         JSON.stringify(error, null, 2)
       );
-    } else {
-      emailSent = true;
-      console.log("Resend notifikacija poslata, id:", data?.id);
+      return neuspeh;
     }
+
+    console.log("Resend notifikacija poslata, id:", data?.id);
   } catch (error) {
-    // Ne-fatalna greška — poruka je već sačuvana u bazi.
-    console.error("Neočekivana greška pri slanju email notifikacije preko Resend-a:", error);
+    console.error("Neočekivana greška pri slanju poruke preko Resend-a:", error);
+    return neuspeh;
   }
 
   return {
     success: true,
-    emailSent,
-    message: emailSent
-      ? "Hvala! Poruka je uspešno poslata — javiću vam se uskoro."
-      : "Poruka je primljena i sačuvana, ali obaveštenje mejlom trenutno nije moglo da se pošalje. Javiću vam se čim primetim poruku — po potrebi mi pišite direktno na email.",
+    message: "Hvala! Poruka je uspešno poslata — javiću vam se uskoro.",
   };
 }

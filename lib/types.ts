@@ -1,9 +1,9 @@
 /**
- * Deljeni tipovi za kontakt formu i Supabase tabelu `poruke`.
+ * Deljeni tipovi za kontakt formu.
  */
 
 /**
- * Vrednosti kolone `tip_interesovanja` u tabeli `poruke`.
+ * Vrednosti polja `tip_interesovanja` u kontakt formi.
  *
  * PLACEHOLDER: ove vrednosti (i njihove labele u ContactForm-u) su predlog
  * za tipičan freelance portfolio sajt. Zameniti po potrebi da odgovaraju
@@ -18,7 +18,7 @@ export const TIPOVI_INTERESOVANJA: { value: TipInteresovanja; label: string }[] 
   { value: "drugo", label: "Nešto drugo" },
 ];
 
-/** Struktura reda u Supabase tabeli `poruke`. */
+/** Struktura poruke iz kontakt forme. */
 export interface Poruka {
   ime: string;
   email: string;
@@ -39,6 +39,4 @@ export interface KontaktFormState {
   success: boolean;
   message: string;
   errors?: KontaktFormErrors;
-  /** Da li je email notifikacija uspešno poslata (relevantno samo kad je success === true). */
-  emailSent?: boolean;
 }
