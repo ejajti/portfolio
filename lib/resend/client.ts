@@ -18,4 +18,4 @@ export function createResendClient() {
 export const RESEND_FROM_ADDRESS = "Portfolio kontakt <kontakt@stamenkovicc.com>";
 
 /** Adresa na koju stižu notifikacije o novim porukama. */
-export const RESEND_TO_ADDRESS = "mihajlo@stamnekovicc.com";
+export const RESEND_TO_ADDRESS = "mihajlo@stamenkovicc.com";
