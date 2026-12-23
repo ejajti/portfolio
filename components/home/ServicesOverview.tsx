@@ -1,53 +1,53 @@
 import Card from "@/components/ui/Card";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-interface Usluga {
+interface Oblast {
   naziv: string;
   opis: string;
 }
 
-const usluge: Usluga[] = [
+const oblasti: Oblast[] = [
   {
-    naziv: "Izrada web sajtova i aplikacija",
+    naziv: "Web aplikacije",
     opis:
-      "Razvoj sajtova i aplikacija u React-u i Next.js-u — od prezentacionih stranica do sistema sa formama i bazom podataka, prilagođenih za mobilne uređaje.",
+      "Sistemi sa nalozima, ulogama i bazom podataka, koji rade i na telefonu. Pristup podacima je zaštićen u samoj bazi, a rad proveravaju automatski testovi.",
   },
   {
-    naziv: "Automatizacija poslovnih procesa",
+    naziv: "Podaci i izveštaji",
     opis:
-      "Izrada alata koji ubrzavaju ponavljajuće administrativne zadatke — na primer, automatski prenos podataka iz izveštaja u Excel, umesto ručnog unosa.",
+      "Izvoze iz poslovnih programa poredim sa izvorom, tražim odstupanja i pravim izveštaje u kojima se svaki iznos može proveriti.",
   },
   {
-    naziv: "Održavanje i unapređenje aplikacija",
+    naziv: "Automatizacija i integracije",
     opis:
-      "Dijagnostika grešaka, code review i dorada postojećih aplikacija, na osnovu iskustva rada u timu na produkcionoj Java/Java EE aplikaciji.",
+      "Alati koji sami čitaju PDF, Excel i XML fajlove i povezuju programe koje firma već koristi, umesto ručnog prepisivanja.",
   },
   {
-    naziv: "Offline-first i PWA aplikacije",
+    naziv: "Sajtovi",
     opis:
-      "Razvoj aplikacija koje rade i bez internet konekcije, uz lokalno čuvanje podataka i model podataka otporan na buduće izmene.",
+      "Brzi i pristupačni sajtovi, sa 3D prikazom kada ima svrhu. Napravljeni su da ih pretraživači pronađu, a posetioci lako razumeju.",
   },
 ];
 
-/** Kratak pregled usluga/veština na početnoj strani. */
+/** Kratak pregled onoga čime se bavim, na početnoj strani. */
 export default function ServicesOverview() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
       <SectionHeading
         eyebrow="Šta radim"
-        title="Usluge koje pokrivaju ceo razvoj vašeg projekta"
-        description="Fokusiram se na rešenja koja su jednostavna za održavanje i koja rade brzo, na svakom uređaju."
+        title="Rešenja za svakodnevni posao firme"
+        description="Četiri oblasti kojima se bavim."
       />
 
       <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {usluge.map((usluga) => (
-          <li key={usluga.naziv}>
+        {oblasti.map((oblast) => (
+          <li key={oblast.naziv}>
             <Card className="h-full">
               <h3 className="text-lg font-semibold text-foreground">
-                {usluga.naziv}
+                {oblast.naziv}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-                {usluga.opis}
+                {oblast.opis}
               </p>
             </Card>
           </li>

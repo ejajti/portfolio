@@ -30,11 +30,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <h3 className="mt-4 text-lg font-semibold text-foreground">
         {project.naziv}
       </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground/70">
+      <p className="mt-1 text-sm text-foreground/70">{project.kontekst}</p>
+      <p className="mt-1 text-sm font-medium text-brand">{project.status}</p>
+      <p className="mt-3 text-sm leading-relaxed text-foreground/70">
         {project.opis}
       </p>
 
-      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Korišćene tehnologije">
+      <ul className="mt-auto flex flex-wrap gap-2 pt-4" aria-label="Korišćene tehnologije">
         {project.stack.map((tehnologija) => (
           <li
             key={tehnologija}
@@ -47,17 +49,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       {project.link ? (
         <a
-          href={project.link}
+          href={project.link.href}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex w-fit items-center gap-1 rounded-md text-sm font-medium text-brand underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Pogledajte projekat
+          {project.link.tekst}
           <span className="sr-only"> — {project.naziv} (otvara se u novoj kartici)</span>
         </a>
       ) : (
-        <p className="mt-4 text-sm text-foreground/50">
-          Primer projekta — link uskoro.
+        <p className="mt-4 text-sm text-foreground/70">
+          Bez javnog linka.
         </p>
       )}
     </Card>

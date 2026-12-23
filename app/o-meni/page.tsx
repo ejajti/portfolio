@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Card from "@/components/ui/Card";
+import { EMAIL, STUDIO_URL, vestine } from "@/lib/profil";
 
 export const metadata: Metadata = {
   title: "O meni",
   description:
-    "Mihajlo Stamenković — junior full-stack developer iz Beograda. Iskustvo, obrazovanje i veštine.",
+    "Mihajlo Stamenković, full-stack software engineer iz Beograda i suosnivač studija ejajti. Iskustvo, znanja i alati, obrazovanje i sertifikati.",
   alternates: {
     canonical: "/o-meni",
   },
@@ -15,32 +16,32 @@ const faq = [
   {
     pitanje: "Ko je Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković je junior full-stack developer iz Beograda. Samostalno vodi projekte od dogovora oko zahteva do puštanja aplikacije u rad i redovno komunicira direktno sa klijentima bez tehničkog predznanja.",
+      "Mihajlo Stamenković je full-stack software engineer iz Beograda i suosnivač studija ejajti. Diplomirao je na Fakultetu organizacionih nauka (FON), na programu Informacioni sistemi i tehnologije.",
   },
   {
     pitanje: "Čime se bavi Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković se bavi izradom web sajtova i aplikacija u React-u i Next.js-u, kao i automatizacijom poslovnih procesa i održavanjem postojećih aplikacija. Trenutno kombinuje freelance angažmane sa traženjem junior pozicije u timu gde postoji code review.",
+      "Mihajlo Stamenković izrađuje web aplikacije, izveštaje, automatizacije i sajtove za firme iz Srbije i Crne Gore. Sa kolegom vodi ceo posao: razgovor sa vlasnikom, specifikaciju, izradu, testiranje, puštanje u rad i održavanje.",
   },
   {
     pitanje: "Koje tehnologije koristi Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković koristi TypeScript, JavaScript, React 19 i Next.js (App Router) kao osnovu za frontend razvoj, uz Tailwind CSS i Framer Motion za dizajn i animacije. Takođe radi sa Java-om, Java EE, Python-om, Node.js-om, PostgreSQL bazom i REST API-jima.",
+      "Mihajlo Stamenković najviše radi u TypeScript-u, React-u, Next.js-u i PostgreSQL-u, a u Javi i Python-u kada posao to traži. Razvija uz AI alate, pre svega Claude Code, po pisanim pravilima i uz automatske testove.",
   },
   {
     pitanje: "Kakvo iskustvo ima Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković trenutno radi kao freelance developer u Beogradu, gde samostalno vodi razvoj web aplikacija za klijente. Ranije je radio kao softverski developer na praksi u XBP Global-u, na produkcionoj Java/Java EE aplikaciji u timu od sedam programera, a pre toga kao junior SOC analitičar u NovaDefense-u.",
+      "Mihajlo Stamenković od 2026. vodi studio ejajti, sa devet klijentskih projekata u upotrebi. Godinu dana bio je na praksi kao softverski developer u XBP Global-u, u timu od sedam programera, a pre toga junior SOC analitičar u NovaDefense-u.",
   },
   {
-    pitanje: "Da li je Mihajlo Stamenković dostupan za posao ili freelance?",
+    pitanje: "Da li je Mihajlo Stamenković dostupan za posao?",
     odgovor:
-      "Mihajlo Stamenković je dostupan i za posao i za freelance angažmane. Trenutno traži junior poziciju u timu gde postoji code review, uz freelance projekte koje već vodi.",
+      "Da, Mihajlo Stamenković je otvoren za stalni posao. Izradu sajtova i aplikacija za klijente radi kroz studio ejajti (ejajti.com).",
   },
   {
     pitanje: "Kako se stupa u kontakt sa Mihajlom Stamenkovićem?",
     odgovor:
-      "Mihajlo Stamenković se najlakše kontaktira putem email adrese mihajlo@stamenkovicc.com ili kontakt forme na stranici Kontakt. Dostupan je i na GitHub-u i LinkedIn-u, a odgovara u roku od 1–2 radna dana.",
+      `Mihajlo Stamenković se najlakše kontaktira putem email adrese ${EMAIL} ili kontakt forme na stranici Kontakt. Dostupan je i na LinkedIn-u, a odgovara u roku od 1–2 radna dana.`,
   },
 ];
 
@@ -78,48 +79,30 @@ const breadcrumbJsonLd = {
 
 const iskustva = [
   {
-    naziv: "Freelance developer",
+    naziv: "ejajti — suosnivač i full-stack developer",
     period: "2026 — danas",
-    opis:
-      "Samostalna delatnost u Beogradu. Razvoj web aplikacija za klijente, od dogovora oko zahteva do postavljanja aplikacije u produkciju.",
+    stavke: [
+      "Posao sam počeo kao freelancer, a prerastao je u dvočlani studio. Vodim ceo posao: razgovor sa vlasnikom, pisanu specifikaciju, izradu, puštanje u rad, uputstva i održavanje.",
+      "Devet klijentskih projekata je u upotrebi, a tri su u izradi. Na svakom radimo zajedno kolega i ja.",
+    ],
   },
   {
     naziv: "XBP Global — softverski developer (praksa)",
     period: "avgust 2025 — avgust 2026",
-    opis:
-      "Razvoj i održavanje produkcione Java/Java EE aplikacije u timu od sedam programera. Dijagnostika grešaka, učešće u code review-u, Maven/Gradle build i tehnička dokumentacija.",
+    stavke: [
+      "Izradio sam program u Javi 17 koji prati folder, čita nove XML fajlove, upisuje podatke u MySQL bazu i od njih pravi CSV i PDF.",
+      "Automatizovao sam build dva povezana projekta i radio sa alatima Ant, Maven i Gradle. Tim je imao sedam programera i radio po Scrum-u, uz code review.",
+      "Prošao sam obuku za Plexus, platformu firme za poslovne procese: model podataka, tokovi rada, pravila i rokovi.",
+    ],
   },
   {
     naziv: "NovaDefense — junior SOC analitičar",
     period: "oktobar 2024 — maj 2025",
-    opis:
-      "Trijaža bezbednosnih alarma na infrastrukturi od 1.000 uređaja, u proseku oko 30 alarma dnevno.",
+    stavke: [
+      "U timu koji je obrađivao oko 30 bezbednosnih alarma dnevno, na oko 1.000 uređaja, pregledao sam logove kroz SIEM i XDR platforme i procenjivao šta treba proslediti dalje.",
+      "Istraživao sam sumnjive adrese, fajlove i mejlove i dokumentovao nalaze za starije kolege.",
+    ],
   },
-];
-
-const vestine = [
-  "TypeScript",
-  "JavaScript (ES6+)",
-  "Java",
-  "Python",
-  "SQL",
-  "HTML5 / CSS3",
-  "React 19 / Next.js (App Router)",
-  "React Router",
-  "Tailwind CSS",
-  "Framer Motion",
-  "PWA / Service Workers",
-  "Java EE",
-  "Node.js",
-  "PostgreSQL",
-  "IndexedDB (Dexie)",
-  "REST API",
-  "Git / GitHub Actions",
-  "Vite",
-  "Maven / Gradle",
-  "ESLint",
-  "Claude Code",
-  "Vercel / Netlify",
 ];
 
 export default function OMeniPage() {
@@ -139,15 +122,34 @@ export default function OMeniPage() {
         <h2 id="biografija-naslov" className="text-xl font-semibold text-foreground">
           Biografija
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-foreground/70">
-          Ja sam Mihajlo Stamenković, junior full-stack developer iz
-          Beograda. Samostalno vodim projekte od dogovora oko zahteva do
-          puštanja aplikacije u rad, i redovno komuniciram direktno sa
-          klijentima koji nemaju tehničko predznanje — trudim se da im
-          objasnim rešenje jasno, bez žargona. Trenutno tražim junior poziciju
-          u timu gde postoji code review, uz freelance angažmane koje već
-          vodim.
-        </p>
+        <div className="mt-3 flex flex-col gap-4 text-base leading-relaxed text-foreground/70">
+          <p>
+            Ja sam Mihajlo Stamenković, full-stack software engineer iz
+            Beograda. Izrađujem web aplikacije od početka do kraja: od prvog
+            razgovora sa vlasnikom firme, preko specifikacije, baze i
+            interfejsa, do testiranja, puštanja u rad i održavanja.
+          </p>
+          <p>
+            Sa kolegom vodim studio{" "}
+            <a
+              href={STUDIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              ejajti
+              <span className="sr-only"> (otvara se u novoj kartici)</span>
+            </a>
+            , u kom pravimo poslovne aplikacije, automatizacije i sajtove za
+            firme iz Srbije i Crne Gore. Razvijam uz AI alate, po pisanim
+            pravilima projekta i uz automatske testove pre svake isporuke.
+          </p>
+          <p>
+            Iza mene je i godina rada u Javi, na praksi u XBP Global-u, a pre
+            toga rad na poziciji junior SOC analitičara, pa mi je bezbednost deo
+            posla od početka projekta. Otvoren sam za stalni posao.
+          </p>
+        </div>
       </section>
 
       <section aria-labelledby="iskustvo-naslov" className="mt-10">
@@ -164,9 +166,11 @@ export default function OMeniPage() {
                   </h3>
                   <p className="text-sm text-foreground/50">{stavka.period}</p>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-                  {stavka.opis}
-                </p>
+                <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-foreground/70">
+                  {stavka.stavke.map((tekst) => (
+                    <li key={tekst}>{tekst}</li>
+                  ))}
+                </ul>
               </Card>
             </li>
           ))}
@@ -175,18 +179,32 @@ export default function OMeniPage() {
 
       <section aria-labelledby="vestine-naslov" className="mt-10">
         <h2 id="vestine-naslov" className="text-xl font-semibold text-foreground">
-          Veštine
+          Znanja i alati
         </h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {vestine.map((vestina) => (
-            <li
-              key={vestina}
-              className="rounded-full bg-surface border border-border px-3 py-1.5 text-sm font-medium text-foreground/80"
+        <dl className="mt-4 flex flex-col gap-4">
+          {vestine.map((grupa) => (
+            <div
+              key={grupa.naziv}
+              className="flex flex-col gap-2 sm:grid sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-4"
             >
-              {vestina}
-            </li>
+              <dt className="text-sm font-semibold text-foreground">
+                {grupa.naziv}
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {grupa.stavke.map((vestina) => (
+                    <li
+                      key={vestina}
+                      className="rounded-full bg-surface border border-border px-3 py-1.5 text-sm font-medium text-foreground/80"
+                    >
+                      {vestina}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
 
       <section aria-labelledby="obrazovanje-naslov" className="mt-10">
@@ -198,18 +216,18 @@ export default function OMeniPage() {
             <h3 className="text-base font-semibold text-foreground">
               Fakultet organizacionih nauka, Univerzitet u Beogradu
             </h3>
-            <p className="text-sm text-foreground/50">diplomiram 2026.</p>
+            <p className="text-sm text-foreground/50">2021 — 2026</p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-            Osnovne akademske studije, smer Informacioni sistemi i
-            tehnologije.
+            Osnovne akademske studije, Informacioni sistemi i tehnologije, 240
+            ESPB. Diplomirao sam u septembru 2026.
           </p>
         </Card>
       </section>
 
       <section aria-labelledby="jezici-naslov" className="mt-10">
         <h2 id="jezici-naslov" className="text-xl font-semibold text-foreground">
-          Jezici
+          Jezici i sertifikati
         </h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           <li className="rounded-full bg-surface border border-border px-3 py-1.5 text-sm font-medium text-foreground/80">
@@ -219,6 +237,10 @@ export default function OMeniPage() {
             Engleski (C1)
           </li>
         </ul>
+        <p className="mt-4 text-sm leading-relaxed text-foreground/70">
+          Trend Vision One: Platform Advanced i XDR Advanced (Trend Micro,
+          decembar 2024).
+        </p>
       </section>
 
       <section aria-labelledby="faq-naslov" className="mt-10">

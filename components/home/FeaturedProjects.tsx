@@ -3,16 +3,16 @@ import Button from "@/components/ui/Button";
 import ProjectsGrid from "@/components/projekti/ProjectsGrid";
 import { projects } from "@/lib/projects-data";
 
-/** Istaknuti projekti na početnoj strani (prve 3 stavke iz projects-data). */
+/** Istaknuti projekti na početnoj strani, po jedan iz svake oblasti. */
 export default function FeaturedProjects() {
-  const istaknutiProjekti = projects.slice(0, 3);
+  const istaknutiProjekti = projects.filter((p) => p.istaknut);
 
   return (
     <section className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
       <SectionHeading
-        eyebrow="Portfolio"
-        title="Neki od projekata na kojima sam radio"
-        description="Tri projekta koja pokazuju kako pristupam razvoju — od produkcionog sajta koji donosi rezervacije, preko automatizacije koja štedi vreme, do offline-first aplikacije."
+        eyebrow="Projekti"
+        title="Aplikacija, automatizacija i sajt"
+        description="Po jedan primer iz svake oblasti. Sve projekte radimo kolega i ja, u studiju ejajti."
       />
 
       <div className="mt-8">
@@ -21,7 +21,7 @@ export default function FeaturedProjects() {
 
       <div className="mt-8">
         <Button href="/projekti" variant="link">
-          Pogledajte sve projekte
+          {`Pogledajte svih ${projects.length} projekata`}
         </Button>
       </div>
     </section>

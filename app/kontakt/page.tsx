@@ -6,7 +6,7 @@ import ContactInfo from "@/components/kontakt/ContactInfo";
 export const metadata: Metadata = {
   title: "Kontakt",
   description:
-    "Kontaktirajte Mihajla Stamenkovića, junior full-stack developera iz Beograda — email, GitHub, LinkedIn ili kontakt forma. Odgovor u roku od 1–2 radna dana.",
+    "Kontaktirajte Mihajla Stamenkovića, full-stack developera iz Beograda: email, LinkedIn, GitHub ili kontakt forma. Odgovor u roku od 1–2 radna dana.",
   alternates: {
     canonical: "/kontakt",
   },

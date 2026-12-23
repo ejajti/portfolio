@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import {
+  BASE_URL,
+  EMAIL,
+  GITHUB_URL,
+  KRATAK_OPIS,
+  LINKEDIN_URL,
+  NASLOV,
+  OBLASTI_ZNANJA,
+  STUDIO_URL,
+} from "@/lib/profil";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,27 +25,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://stamenkovicc.com"),
+  metadataBase: new URL(BASE_URL),
   title: {
-    default: "Mihajlo Stamenković — Junior Full-Stack Developer",
+    default: `Mihajlo Stamenković — ${NASLOV}`,
     template: "%s — Mihajlo Stamenković",
   },
-  description:
-    "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
+  description: KRATAK_OPIS,
   openGraph: {
     type: "website",
     locale: "sr_RS",
     siteName: "Mihajlo Stamenković",
-    url: "https://stamenkovicc.com",
-    title: "Mihajlo Stamenković — Junior Full-Stack Developer",
-    description:
-      "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
+    url: BASE_URL,
+    title: `Mihajlo Stamenković — ${NASLOV}`,
+    description: KRATAK_OPIS,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mihajlo Stamenković — Junior Full-Stack Developer",
-    description:
-      "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
+    title: `Mihajlo Stamenković — ${NASLOV}`,
+    description: KRATAK_OPIS,
   },
 };
 
@@ -43,11 +50,10 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Mihajlo Stamenković",
-  jobTitle: "Junior Full-Stack Developer",
-  description:
-    "Mihajlo Stamenković, junior full-stack developer iz Beograda. Izrada web sajtova i aplikacija u React-u i Next.js-u, automatizacija poslovnih procesa i održavanje postojećih aplikacija.",
-  url: "https://stamenkovicc.com",
-  email: "mailto:mihajlo@stamenkovicc.com",
+  jobTitle: NASLOV,
+  description: KRATAK_OPIS,
+  url: BASE_URL,
+  email: `mailto:${EMAIL}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Beograd",
@@ -57,34 +63,14 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "Fakultet organizacionih nauka, Univerzitet u Beogradu",
   },
-  knowsAbout: [
-    "TypeScript",
-    "JavaScript (ES6+)",
-    "Java",
-    "Python",
-    "SQL",
-    "HTML5 / CSS3",
-    "React 19 / Next.js (App Router)",
-    "React Router",
-    "Tailwind CSS",
-    "Framer Motion",
-    "PWA / Service Workers",
-    "Java EE",
-    "Node.js",
-    "PostgreSQL",
-    "IndexedDB (Dexie)",
-    "REST API",
-    "Git / GitHub Actions",
-    "Vite",
-    "Maven / Gradle",
-    "ESLint",
-    "Claude Code",
-    "Vercel / Netlify",
-  ],
-  sameAs: [
-    "https://github.com/mihajloStamenkovic",
-    "https://linkedin.com/in/mihajlo-stamenkovic",
-  ],
+  knowsAbout: OBLASTI_ZNANJA,
+  worksFor: {
+    "@type": "Organization",
+    name: "ejajti",
+    url: STUDIO_URL,
+    sameAs: [GITHUB_URL],
+  },
+  sameAs: [LINKEDIN_URL],
 };
 
 export default function RootLayout({

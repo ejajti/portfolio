@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { NASLOV } from "@/lib/profil";
 
-export const alt = "Mihajlo Stamenković — Junior Full-Stack Developer";
+export const alt = `Mihajlo Stamenković — ${NASLOV}`;
 export const size = {
   width: 1200,
   height: 630,
@@ -55,7 +56,7 @@ export default async function Image() {
             color: "#c2410c",
           }}
         >
-          Junior Full-Stack Developer
+          {NASLOV}
         </div>
         <div
           style={{

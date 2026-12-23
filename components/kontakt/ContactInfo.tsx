@@ -1,6 +1,5 @@
-const KONTAKT_EMAIL = "mihajlo@stamenkovicc.com";
-const GITHUB_URL = "https://github.com/mihajloStamenkovic";
-const LINKEDIN_URL = "https://linkedin.com/in/mihajlo-stamenkovic";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, STUDIO_URL } from "@/lib/profil";
+
 const LOKACIJA = "Beograd, Srbija (rad na daljinu i lokalno)";
 
 /** Statični kontakt podaci prikazani pored forme. */
@@ -15,10 +14,10 @@ export default function ContactInfo() {
           <dt className="font-medium text-foreground/60">Email</dt>
           <dd className="mt-1">
             <a
-              href={`mailto:${KONTAKT_EMAIL}`}
+              href={`mailto:${EMAIL}`}
               className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {KONTAKT_EMAIL}
+              {EMAIL}
             </a>
           </dd>
         </div>
@@ -31,7 +30,7 @@ export default function ContactInfo() {
               rel="noopener noreferrer"
               className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              github.com/mihajloStamenkovic
+              github.com/ejajti
             </a>
           </dd>
         </div>
@@ -45,6 +44,21 @@ export default function ContactInfo() {
               className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               linkedin.com/in/mihajlo-stamenkovic
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt className="font-medium text-foreground/60">
+            Izrada sajtova i aplikacija
+          </dt>
+          <dd className="mt-1">
+            <a
+              href={STUDIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              ejajti.com
             </a>
           </dd>
         </div>
