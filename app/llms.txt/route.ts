@@ -5,7 +5,6 @@ import {
   GITHUB_URL,
   KRATAK_OPIS,
   LINKEDIN_URL,
-  STUDIO_URL,
   vestine,
 } from "@/lib/profil";
 
@@ -28,12 +27,11 @@ export async function GET() {
 - Email: ${EMAIL}
 - GitHub (studio ejajti): ${GITHUB_URL}
 - LinkedIn: ${LINKEDIN_URL}
-- Izrada sajtova i aplikacija: ${STUDIO_URL}
-- Lokacija: Beograd, Srbija (rad na daljinu i lokalno)
+- Lokacija: Beograd, Srbija
 
 ## Stranice
 
-- [Početna](${BASE_URL}/): Uvod, čime se bavim i istaknuti projekti.
+- [Početna](${BASE_URL}/): Ko sam, šta znam i izdvojeni projekti.
 - [O meni](${BASE_URL}/o-meni): Biografija, iskustvo, veštine, obrazovanje, jezici i FAQ.
 - [Projekti](${BASE_URL}/projekti): Pregled svih projekata sa opisima i korišćenim tehnologijama.
 - [Kontakt](${BASE_URL}/kontakt): Kontakt forma i kontakt podaci (email, GitHub, LinkedIn).

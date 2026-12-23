@@ -3,7 +3,7 @@
 # Portfolio sajt — pravila projekta
 
 ## Publika i ton
-- Sajt je na srpskom jeziku. Ciljna publika: poslodavci i klijenti za freelance angažmane.
+- Sajt je na srpskom jeziku. Ciljna publika: poslodavci, za sve pozicije. Sajt je portfolio (ko sam, šta znam, šta sam radio): bez titule posla u naslovu i bez ponude usluga.
 - Ton: jasan, profesionalan, bez žargona. Piši tako da netehnička osoba (klijent, HR) razume vrednost, bez žrtvovanja preciznosti za tehničku publiku.
 
 ## Stack

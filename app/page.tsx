@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import ServicesOverview from "@/components/home/ServicesOverview";
+import KnowledgeOverview from "@/components/home/KnowledgeOverview";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import CtaSection from "@/components/home/CtaSection";
 import { BASE_URL, KRATAK_OPIS } from "@/lib/profil";
@@ -28,7 +28,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Hero />
-      <ServicesOverview />
+      <KnowledgeOverview />
       <FeaturedProjects />
       <CtaSection />
     </>

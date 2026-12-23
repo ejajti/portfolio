@@ -11,10 +11,12 @@ export const LINKEDIN_URL = "https://linkedin.com/in/mihajlo-stamenkovic";
 export const GITHUB_URL = "https://github.com/ejajti";
 export const STUDIO_URL = "https://www.ejajti.com";
 
-export const NASLOV = "Full-Stack Software Engineer";
+/** Bez titule posla u naslovu: sajt važi za sve pozicije. */
+export const NASLOV = "Portfolio";
+export const PODNASLOV = "Ko sam, šta znam i šta sam radio";
 
 export const KRATAK_OPIS =
-  "Mihajlo Stamenković, full-stack software engineer iz Beograda. Web aplikacije, izveštaji, automatizacija i sajtovi: TypeScript, Next.js, PostgreSQL, Java, Python.";
+  "Mihajlo Stamenković, diplomirani inženjer organizacionih nauka iz Beograda. Ko sam, šta znam i šta sam radio: aplikacije, podaci, automatizacija i sajtovi.";
 
 export interface GrupaVestina {
   naziv: string;

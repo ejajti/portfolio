@@ -6,7 +6,7 @@ import { EMAIL, STUDIO_URL, vestine } from "@/lib/profil";
 export const metadata: Metadata = {
   title: "O meni",
   description:
-    "Mihajlo Stamenković, full-stack software engineer iz Beograda i suosnivač studija ejajti. Iskustvo, znanja i alati, obrazovanje i sertifikati.",
+    "Ko je Mihajlo Stamenković, šta zna i gde je radio: iskustvo, znanja i alati, obrazovanje, jezici i sertifikati.",
   alternates: {
     canonical: "/o-meni",
   },
@@ -16,12 +16,12 @@ const faq = [
   {
     pitanje: "Ko je Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković je full-stack software engineer iz Beograda i suosnivač studija ejajti. Diplomirao je na Fakultetu organizacionih nauka (FON), na programu Informacioni sistemi i tehnologije.",
+      "Mihajlo Stamenković je diplomirani inženjer organizacionih nauka iz Beograda. Diplomirao je 2026. na Fakultetu organizacionih nauka (FON), na programu Informacioni sistemi i tehnologije.",
   },
   {
     pitanje: "Čime se bavi Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković izrađuje web aplikacije, izveštaje, automatizacije i sajtove za firme iz Srbije i Crne Gore. Sa kolegom vodi ceo posao: razgovor sa vlasnikom, specifikaciju, izradu, testiranje, puštanje u rad i održavanje.",
+      "Mihajlo Stamenković radi na poslovnim aplikacijama, izveštajima iz baza podataka, automatizaciji i sajtovima. Učestvuje u celom projektu: od razgovora sa korisnicima i specifikacije do izrade, testiranja i puštanja u rad.",
   },
   {
     pitanje: "Koje tehnologije koristi Mihajlo Stamenković?",
@@ -31,12 +31,12 @@ const faq = [
   {
     pitanje: "Kakvo iskustvo ima Mihajlo Stamenković?",
     odgovor:
-      "Mihajlo Stamenković od 2026. vodi studio ejajti, sa devet klijentskih projekata u upotrebi. Godinu dana bio je na praksi kao softverski developer u XBP Global-u, u timu od sedam programera, a pre toga junior SOC analitičar u NovaDefense-u.",
+      "Mihajlo Stamenković je suosnivač studija ejajti, u kom je od 2026. radio na devet projekata koji su danas u upotrebi. Godinu dana bio je na praksi kao softverski developer u XBP Global-u, u timu od sedam programera, a pre toga junior SOC analitičar u NovaDefense-u.",
   },
   {
     pitanje: "Da li je Mihajlo Stamenković dostupan za posao?",
     odgovor:
-      "Da, Mihajlo Stamenković je otvoren za stalni posao. Izradu sajtova i aplikacija za klijente radi kroz studio ejajti (ejajti.com).",
+      "Da, Mihajlo Stamenković je otvoren za stalni posao.",
   },
   {
     pitanje: "Kako se stupa u kontakt sa Mihajlom Stamenkovićem?",
@@ -79,11 +79,11 @@ const breadcrumbJsonLd = {
 
 const iskustva = [
   {
-    naziv: "ejajti — suosnivač i full-stack developer",
+    naziv: "ejajti — suosnivač i developer",
     period: "2026 — danas",
     stavke: [
-      "Posao sam počeo kao freelancer, a prerastao je u dvočlani studio. Vodim ceo posao: razgovor sa vlasnikom, pisanu specifikaciju, izradu, puštanje u rad, uputstva i održavanje.",
-      "Devet klijentskih projekata je u upotrebi, a tri su u izradi. Na svakom radimo zajedno kolega i ja.",
+      "Radim na celom projektu: razgovor sa korisnicima, pisana specifikacija, baza podataka, izrada, testiranje, puštanje u rad i uputstva.",
+      "Devet projekata je u upotrebi, tri su u izradi, a tu su i sajt studija i jedan demo. Na svakom radimo zajedno kolega i ja.",
     ],
   },
   {
@@ -120,17 +120,16 @@ export default function OMeniPage() {
 
       <section aria-labelledby="biografija-naslov" className="mt-8">
         <h2 id="biografija-naslov" className="text-xl font-semibold text-foreground">
-          Biografija
+          Ko sam
         </h2>
         <div className="mt-3 flex flex-col gap-4 text-base leading-relaxed text-foreground/70">
           <p>
-            Ja sam Mihajlo Stamenković, full-stack software engineer iz
-            Beograda. Izrađujem web aplikacije od početka do kraja: od prvog
-            razgovora sa vlasnikom firme, preko specifikacije, baze i
-            interfejsa, do testiranja, puštanja u rad i održavanja.
+            Ja sam Mihajlo Stamenković, diplomirani inženjer organizacionih
+            nauka iz Beograda. Zanima me kako se posao zaista obavlja, odakle
+            podaci dolaze i kako softver to može da olakša.
           </p>
           <p>
-            Sa kolegom vodim studio{" "}
+            Sa kolegom sam osnovao studio{" "}
             <a
               href={STUDIO_URL}
               target="_blank"
@@ -140,14 +139,13 @@ export default function OMeniPage() {
               ejajti
               <span className="sr-only"> (otvara se u novoj kartici)</span>
             </a>
-            , u kom pravimo poslovne aplikacije, automatizacije i sajtove za
-            firme iz Srbije i Crne Gore. Razvijam uz AI alate, po pisanim
-            pravilima projekta i uz automatske testove pre svake isporuke.
+            , u kom radimo na poslovnim aplikacijama, automatizaciji i
+            sajtovima. Bio sam i godinu dana na praksi u Java timu u XBP
+            Global-u, a pre toga junior SOC analitičar u NovaDefense-u.
           </p>
           <p>
-            Iza mene je i godina rada u Javi, na praksi u XBP Global-u, a pre
-            toga rad na poziciji junior SOC analitičara, pa mi je bezbednost deo
-            posla od početka projekta. Otvoren sam za stalni posao.
+            AI alate koristim svakodnevno, po pisanim pravilima i uz proveru
+            rezultata. Otvoren sam za stalni posao.
           </p>
         </div>
       </section>
@@ -179,7 +177,7 @@ export default function OMeniPage() {
 
       <section aria-labelledby="vestine-naslov" className="mt-10">
         <h2 id="vestine-naslov" className="text-xl font-semibold text-foreground">
-          Znanja i alati
+          Šta znam
         </h2>
         <dl className="mt-4 flex flex-col gap-4">
           {vestine.map((grupa) => (

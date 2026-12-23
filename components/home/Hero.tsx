@@ -7,23 +7,23 @@ export default function Hero() {
       <div className="grid grid-cols-1 items-center gap-12 sm:grid-cols-2 sm:gap-8 lg:gap-16">
         <div>
           <p className="font-mono text-caption font-semibold uppercase text-brand">
-            Mihajlo Stamenković — Full-Stack Software Engineer
+            Ko sam, šta znam i šta sam radio
           </p>
           <h1 className="mt-3 text-h1 font-semibold text-foreground">
-            Od prvog razgovora do rešenja koje ljudi koriste svakog dana
+            Ja sam Mihajlo Stamenković
           </h1>
           <p className="mt-5 max-w-xl text-body-lg text-foreground/70">
-            Izrađujem web aplikacije, izveštaje, alate i sajtove za firme:
-            upoznam posao, napišem šta se pravi, izradim, testiram i pustim u
-            rad. Radim u TypeScript-u, Next.js-u i PostgreSQL-u, a u Javi i
-            Python-u kada posao to traži. Otvoren sam za stalni posao.
+            Diplomirani inženjer organizacionih nauka iz Beograda. Radio sam na
+            poslovnim aplikacijama, izveštajima, automatizaciji i sajtovima, u
+            Java timu na praksi i kao junior SOC analitičar. Otvoren sam za
+            stalni posao.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/projekti" variant="primary">
               Pogledajte projekte
             </Button>
-            <Button href="/kontakt" variant="secondary">
-              Pišite mi
+            <Button href="/o-meni" variant="secondary">
+              Više o meni
             </Button>
           </div>
         </div>

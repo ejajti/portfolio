@@ -1,6 +1,6 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, STUDIO_URL } from "@/lib/profil";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/profil";
 
-const LOKACIJA = "Beograd, Srbija (rad na daljinu i lokalno)";
+const LOKACIJA = "Beograd, Srbija";
 
 /** Statični kontakt podaci prikazani pored forme. */
 export default function ContactInfo() {
@@ -44,21 +44,6 @@ export default function ContactInfo() {
               className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               linkedin.com/in/mihajlo-stamenkovic
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-medium text-foreground/60">
-            Izrada sajtova i aplikacija
-          </dt>
-          <dd className="mt-1">
-            <a
-              href={STUDIO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              ejajti.com
             </a>
           </dd>
         </div>

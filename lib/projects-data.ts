@@ -3,7 +3,7 @@
  * oblastima, i po jedan istaknut iz svake oblasti na početnoj).
  *
  * Nema dinamičkih [slug] stranica — projekat vodi na javni sajt ili javni kod,
- * a interni sistemi i projekti u izradi nemaju link i ne navode ime klijenta.
+ * a interni sistemi i projekti u izradi nemaju link i ne navode ime firme.
  */
 
 export type Oblast = "aplikacije" | "automatizacija" | "sajtovi";
@@ -14,7 +14,7 @@ export interface Project {
   oblast: Oblast;
   /** Prikazuje se na početnoj strani. */
   istaknut?: boolean;
-  /** Za koga je rađeno, bez imena klijenta kad je sistem interni. */
+  /** Za koga je rađeno, bez imena firme kad je sistem interni. */
   kontekst: string;
   status: string;
   /** Prva rečenica mora sama da objasni projekat — koristi je i /llms.txt. */
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     kontekst: "Kombi prevoz putnika, Beograd",
     status: "Uživo",
     opis:
-      "Sajt za kombi prevoz putnika iz Srbije ka šest zemalja. Umesto kontakt forme predložili smo dugmad koja otvaraju WhatsApp ili Viber, jer se putnici tako i javljaju. Prema podacima klijenta, sajt donosi oko 15 rezervacija dnevno.",
+      "Sajt za kombi prevoz putnika iz Srbije ka šest zemalja. Umesto kontakt forme predložili smo dugmad koja otvaraju WhatsApp ili Viber, jer se putnici tako i javljaju. Prema podacima firme, sajt donosi oko 15 rezervacija dnevno.",
     stack: ["React", "Vite", "Tailwind CSS"],
     link: { href: "https://eurotravel.rs", tekst: "Pogledajte sajt" },
   },
@@ -158,10 +158,10 @@ export const projects: Project[] = [
     slug: "ejajti",
     naziv: "ejajti.com",
     oblast: "sajtovi",
-    kontekst: "Sajt našeg studija",
+    kontekst: "Sajt studija",
     status: "Uživo",
     opis:
-      "Sajt studija na srpskom i engleskom, sa javnim cenama i formom za ponudu u dva koraka. Početna strana ima 3D scenu, a zastoj pri učitavanju na telefonu spušten je sa više od 7 sekundi na manje od 0,1.",
+      "Sajt studija na srpskom i engleskom, sa 3D scenom na početnoj strani. Zastoj pri učitavanju na telefonu spušten je sa više od 7 sekundi na manje od 0,1.",
     stack: ["Next.js", "Three.js", "Framer Motion", "GitHub Actions"],
     link: { href: "https://www.ejajti.com", tekst: "Pogledajte sajt" },
   },

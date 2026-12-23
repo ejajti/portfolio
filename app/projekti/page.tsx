@@ -6,7 +6,7 @@ import { oblasti, projects } from "@/lib/projects-data";
 export const metadata: Metadata = {
   title: "Projekti",
   description:
-    "Svi projekti Mihajla Stamenkovića u studiju ejajti: poslovne aplikacije, automatizacija i sajtovi za firme iz Srbije i Crne Gore.",
+    "Projekti na kojima je radio Mihajlo Stamenković: poslovne aplikacije, automatizacija i sajtovi, sa kratkim opisom, tehnologijama i statusom.",
   alternates: {
     canonical: "/projekti",
   },
@@ -41,7 +41,7 @@ export default function ProjektiPage() {
       <SectionHeading
         as="h1"
         title="Projekti"
-        description="Sve što smo kolega i ja radili u studiju ejajti. Interne sisteme opisujemo bez imena klijenta."
+        description="Šta sam radio, po oblastima. Projekte smo radili kolega i ja, u studiju ejajti, a interni sistemi su opisani bez imena firme."
       />
 
       {oblasti.map(({ id, naslov }) => (

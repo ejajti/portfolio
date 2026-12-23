@@ -50,7 +50,6 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Mihajlo Stamenković",
-  jobTitle: NASLOV,
   description: KRATAK_OPIS,
   url: BASE_URL,
   email: `mailto:${EMAIL}`,

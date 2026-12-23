@@ -10,9 +10,9 @@ export default function FeaturedProjects() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
       <SectionHeading
-        eyebrow="Projekti"
-        title="Aplikacija, automatizacija i sajt"
-        description="Po jedan primer iz svake oblasti. Sve projekte radimo kolega i ja, u studiju ejajti."
+        eyebrow="Šta sam radio"
+        title="Izdvojeni projekti"
+        description="Po jedan primer aplikacije, automatizacije i sajta. Radili smo ih kolega i ja, u studiju ejajti."
       />
 
       <div className="mt-8">

@@ -3,7 +3,7 @@ interface CardProps {
   className?: string;
 }
 
-/** Generička kartica sa okvirom, koristi se za usluge i projekte. */
+/** Generička kartica sa okvirom, koristi se za oblasti znanja i projekte. */
 export default function Card({ children, className = "" }: CardProps) {
   return (
     <div

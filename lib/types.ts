@@ -2,19 +2,12 @@
  * Deljeni tipovi za kontakt formu.
  */
 
-/**
- * Vrednosti polja `tip_interesovanja` u kontakt formi.
- *
- * PLACEHOLDER: ove vrednosti (i njihove labele u ContactForm-u) su predlog
- * za tipičan freelance portfolio sajt. Zameniti po potrebi da odgovaraju
- * stvarnim opcijama koje želiš da nudiš posetiocima.
- */
-export type TipInteresovanja = "projekat" | "posao" | "saradnja" | "drugo";
+/** Vrednosti polja `tip_interesovanja` u kontakt formi. */
+export type TipInteresovanja = "posao" | "pitanje" | "drugo";
 
 export const TIPOVI_INTERESOVANJA: { value: TipInteresovanja; label: string }[] = [
-  { value: "projekat", label: "Imam projekat za realizaciju" },
-  { value: "posao", label: "Nudim stalni angažman / posao" },
-  { value: "saradnja", label: "Predlažem saradnju" },
+  { value: "posao", label: "Imam otvorenu poziciju" },
+  { value: "pitanje", label: "Imam pitanje o projektu" },
   { value: "drugo", label: "Nešto drugo" },
 ];
 

@@ -3,7 +3,7 @@
  */
 import type { KontaktFormErrors, Poruka, TipInteresovanja } from "./types";
 
-const DOZVOLJENI_TIPOVI: TipInteresovanja[] = ["projekat", "posao", "saradnja", "drugo"];
+const DOZVOLJENI_TIPOVI: TipInteresovanja[] = ["posao", "pitanje", "drugo"];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,7 +28,7 @@ export function validatePoruka(poruka: string): string | undefined {
 }
 
 export function validateTipInteresovanja(tip: string): string | undefined {
-  if (!tip.trim()) return "Izaberite tip interesovanja.";
+  if (!tip.trim()) return "Izaberite razlog javljanja.";
   if (!DOZVOLJENI_TIPOVI.includes(tip as TipInteresovanja)) {
     return "Izabrana vrednost nije validna.";
   }

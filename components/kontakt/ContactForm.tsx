@@ -95,7 +95,7 @@ export default function ContactForm() {
 
       <fieldset>
         <legend className="text-sm font-medium text-foreground">
-          Tip interesovanja
+          Zbog čega se javljate?
         </legend>
         <div className="mt-2 flex flex-col gap-2">
           {TIPOVI_INTERESOVANJA.map((tip) => (
@@ -133,7 +133,7 @@ export default function ContactForm() {
           name="poruka"
           rows={5}
           required
-          placeholder="Opišite ukratko projekat ili poziciju za koju me kontaktirate..."
+          placeholder="Napišite ukratko zbog čega se javljate..."
           aria-invalid={Boolean(state.errors?.poruka)}
           aria-describedby={state.errors?.poruka ? "poruka-greska" : undefined}
           className={inputClasses}
