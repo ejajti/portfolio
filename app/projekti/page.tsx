@@ -38,11 +38,7 @@ export default function ProjektiPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <SectionHeading
-        as="h1"
-        title="Projekti"
-        description="Šta sam radio, po oblastima. Projekte smo radili kolega i ja, u studiju ejajti, a interni sistemi su opisani bez imena firme."
-      />
+      <SectionHeading as="h1" title="Projekti" />
 
       {oblasti.map(({ id, naslov }) => (
         <section key={id} aria-labelledby={`oblast-${id}`} className="mt-12">

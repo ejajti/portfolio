@@ -2,8 +2,8 @@
  * Statička lista svih projekata studija ejajti (stranica /projekti, po
  * oblastima, i po jedan istaknut iz svake oblasti na početnoj).
  *
- * Nema dinamičkih [slug] stranica — projekat vodi na javni sajt ili javni kod,
- * a interni sistemi i projekti u izradi nemaju link i ne navode ime firme.
+ * Nema dinamičkih [slug] stranica — projekat vodi na javni sajt, a interni
+ * sistemi i projekti u izradi nemaju link i ne navode ime firme.
  */
 
 export type Oblast = "aplikacije" | "automatizacija" | "sajtovi";
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     opis:
       "Alat čita PDF izveštaje o prisustvu i sam upisuje dolaske i odlaske u mesečnu Excel tabelu, bez diranja formula. Zaposlenog prepoznaje po imenu ili nadimku, a mesečni pregled izdvaja stavke koje treba proveriti. Dnevni unos za 100 zaposlenih skraćen je sa 45 na 3 minuta.",
     stack: ["Python", "Excel", "PySide6"],
-    link: { href: "https://github.com/ejajti/Evidencija", tekst: "Pogledajte kod" },
+    link: null,
   },
   {
     slug: "bankovni-izvodi-u-excel",
