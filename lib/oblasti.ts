@@ -10,10 +10,13 @@ export interface Oblast {
   id: OblastId;
   slug: Tekst;
   naziv: Tekst;
+  /** Jedna rečenica za karticu na početnoj strani. */
+  radim: Tekst;
   kratko: Tekst;
   /** Šta konkretno umem u ovoj oblasti. */
   umem: Spisak;
-  alati: string[];
+  /** Veštine i alati. Jedini spisak veština na sajtu. */
+  vestine: Spisak;
   /** Firme iz lib/profil.ts u kojima sam to radio. */
   poslovi: string[];
   /** Redni izbor projekata za početnu stranu (srpski slug). */
@@ -25,9 +28,13 @@ export const oblasti: Oblast[] = [
     id: "automatizacija",
     slug: { sr: "automatizacija-i-ai", en: "automation-and-ai" },
     naziv: { sr: "Automatizacija i AI", en: "Automation and AI" },
+    radim: {
+      sr: "Nađem korak koji ljudi ponavljaju ručno i prebacim ga u program.",
+      en: "I find the step people repeat by hand and move it into software.",
+    },
     kratko: {
-      sr: "Ovo me najviše zanima. Tražim korake koje ljudi ponavljaju ručno i prebacujem ih u program. Svakodnevno radim sa AI agentom, uz pravila i alate podešene za svaki projekat.",
-      en: "This is what interests me most. I look for steps that people repeat by hand and move them into software. I work with an AI agent every day, with rules and tools set up for each project.",
+      sr: "Ovo me najviše zanima: da posao koji ljudi ponavljaju ručno radi program.",
+      en: "This is what interests me most: letting software do the work people repeat by hand.",
     },
     umem: {
       sr: [
@@ -43,7 +50,10 @@ export const oblasti: Oblast[] = [
         "Putting together an n8n workflow that collects, checks and records data on its own.",
       ],
     },
-    alati: ["Claude Code", "Claude API", "n8n", "Python", "Excel", "PDF", "XML"],
+    vestine: {
+      sr: ["Claude Code", "Claude API", "n8n", "Python"],
+      en: ["Claude Code", "Claude API", "n8n", "Python"],
+    },
     poslovi: ["ejajti", "XBP Global"],
     izdvojeno: ["automatizacija-evidencije-prisustva", "aplikacija-za-komercijaliste", "n8n-prikupljanje-podataka", "uvoz-xml-podataka-u-javi"],
   },
@@ -51,9 +61,13 @@ export const oblasti: Oblast[] = [
     id: "procesi",
     slug: { sr: "poslovni-procesi", en: "business-processes" },
     naziv: { sr: "Poslovni procesi", en: "Business processes" },
+    radim: {
+      sr: "Razgovaram sa ljudima koji posao rade, zapišem dogovor i obučim korisnike.",
+      en: "I talk to the people who do the work, write down what was agreed and train the users.",
+    },
     kratko: {
-      sr: "Prvo razgovaram sa ljudima koji posao rade. Od toga nastaje pisana specifikacija, pa rešenje koje se proverava zajedno sa njima, pušta u rad i objašnjava na obuci.",
-      en: "I start by talking to the people who do the work. That becomes a written specification, then a solution that is checked with them, put into use and explained in training.",
+      sr: "Prvo razgovaram sa ljudima koji posao rade. Rešenje dolazi tek posle toga.",
+      en: "I start by talking to the people who do the work. The solution comes only after that.",
     },
     umem: {
       sr: [
@@ -69,7 +83,10 @@ export const oblasti: Oblast[] = [
         "Keeping a decision log, so it stays clear what was agreed and why.",
       ],
     },
-    alati: ["ERP", "Excel", "Plexus"],
+    vestine: {
+      sr: ["Specifikacija", "Poslovna pravila", "Obuka korisnika", "ERP", "Plexus"],
+      en: ["Specification", "Business rules", "User training", "ERP", "Plexus"],
+    },
     poslovi: ["ejajti", "XBP Global"],
     izdvojeno: ["sistem-za-teretanu", "aplikacija-za-komercijaliste", "izvestaji-iz-erp-podataka", "knjiga-rezervacija"],
   },
@@ -77,9 +94,13 @@ export const oblasti: Oblast[] = [
     id: "podaci",
     slug: { sr: "podaci-i-sql", en: "data-and-sql" },
     naziv: { sr: "Podaci i SQL", en: "Data and SQL" },
+    radim: {
+      sr: "Proveravam da li se broj u izveštaju slaže sa izvorom.",
+      en: "I check that the number in a report matches its source.",
+    },
     kratko: {
-      sr: "Broj u izveštaju vredi samo ako se slaže sa izvorom. Pregledam izvoze iz poslovnih programa, tražim greške u podacima i proveravam izveštaje pre nego što ih klijent vidi.",
-      en: "A number in a report is worth something only if it matches the source. I review exports from business software, look for errors in the data and check reports before the client sees them.",
+      sr: "Broj u izveštaju vredi samo ako se slaže sa izvorom.",
+      en: "A number in a report is worth something only if it matches its source.",
     },
     umem: {
       sr: [
@@ -95,7 +116,10 @@ export const oblasti: Oblast[] = [
         "Bringing data from PDF, XML, CSV and Excel files into one table.",
       ],
     },
-    alati: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML", "CSV"],
+    vestine: {
+      sr: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML i CSV"],
+      en: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML and CSV"],
+    },
     poslovi: ["ejajti", "XBP Global"],
     izdvojeno: ["izvestaji-iz-erp-podataka", "automatizacija-evidencije-prisustva", "uvoz-xml-podataka-u-javi", "bankovni-izvodi-u-excel"],
   },
@@ -103,9 +127,13 @@ export const oblasti: Oblast[] = [
     id: "razvoj",
     slug: { sr: "razvoj-softvera", en: "software-development" },
     naziv: { sr: "Razvoj softvera", en: "Software development" },
+    radim: {
+      sr: "Vodim aplikaciju ili sajt od ideje do puštanja u rad.",
+      en: "I take an application or a website from idea to go-live.",
+    },
     kratko: {
-      sr: "Kod sam učio kroz kurseve i kucajući ga ručno, a godinu dana sam radio u Java timu. Danas aplikacije i sajtove pravim uz AI agenta, pa kod čitam, usmeravam i proveravam.",
-      en: "I learned to code through courses and by typing it by hand, and spent a year in a Java team. Today I build applications and websites with an AI agent, so I read, direct and check the code.",
+      sr: "Kod sam učio ručno i godinu dana radio u Java timu. Danas aplikacije pravim uz AI agenta, pa kod čitam, usmeravam i proveravam.",
+      en: "I learned to code by hand and spent a year in a Java team. Today I build applications with an AI agent, so I read, direct and check the code.",
     },
     umem: {
       sr: [
@@ -121,7 +149,10 @@ export const oblasti: Oblast[] = [
         "Running a project through Git and Docker, releasing it and maintaining it.",
       ],
     },
-    alati: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python", "Java", "Git", "Docker"],
+    vestine: {
+      sr: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Java", "Python", "Git", "Docker"],
+      en: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Java", "Python", "Git", "Docker"],
+    },
     poslovi: ["ejajti", "XBP Global"],
     izdvojeno: ["maxval", "sistem-za-teretanu", "vip-bogic", "uvoz-xml-podataka-u-javi"],
   },
@@ -129,9 +160,13 @@ export const oblasti: Oblast[] = [
     id: "bezbednost",
     slug: { sr: "bezbednost-i-cloud", en: "security-and-cloud" },
     naziv: { sr: "Bezbednost i cloud", en: "Security and cloud" },
+    radim: {
+      sr: "Pregledam bezbednosne alarme i uređujem ko šta sme da vidi.",
+      en: "I review security alerts and set who may see what.",
+    },
     kratko: {
-      sr: "U NovaDefense-u sam pregledao bezbednosne alarme na platformi Microsoft Azure. To iskustvo prenosim u aplikacije: svako vidi samo ono što sme, a zabrana važi u samoj bazi.",
-      en: "At NovaDefense I reviewed security alerts on Microsoft Azure. I carry that experience into applications: everyone sees only what they may, and the restriction is enforced in the database itself.",
+      sr: "Iskustvo iz NovaDefense-a prenosim u aplikacije: svako vidi samo ono što sme.",
+      en: "I carry my NovaDefense experience into applications: everyone sees only what they may.",
     },
     umem: {
       sr: [
@@ -147,7 +182,10 @@ export const oblasti: Oblast[] = [
         "Releasing and protecting applications on Vercel and Cloudflare.",
       ],
     },
-    alati: ["Microsoft Azure", "Microsoft Sentinel", "Microsoft Defender", "Entra ID", "SIEM", "XDR", "Cloudflare", "Vercel"],
+    vestine: {
+      sr: ["Microsoft Azure", "Sentinel", "Defender", "Entra ID", "SIEM i XDR", "Cloudflare", "Vercel"],
+      en: ["Microsoft Azure", "Sentinel", "Defender", "Entra ID", "SIEM and XDR", "Cloudflare", "Vercel"],
+    },
     poslovi: ["NovaDefense", "ejajti"],
     izdvojeno: ["sistem-za-teretanu", "aplikacija-za-komercijaliste", "herosa"],
   },

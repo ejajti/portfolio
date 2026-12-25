@@ -24,10 +24,12 @@
 - Opšti CV za preuzimanje je u `public/cv/`. Kad se glavni CV promeni, menjaju se i ovi PDF-ovi i podaci u `lib/`.
 
 ## Dizajn
-- Minimalistički, koncizan i jasan. Prethodna verzija (papiri, fascikle, velika fotografija, arhivska slika, animacije) je odbijena 25.12.2026. i ne vraća se.
-- Jedan raspored za sve strane: naziv odeljka levo, kratak sadržaj desno (`Odeljak`). Bela podloga, jedan font (Instrument Sans), jedna zelena za dugme i link pod mišem, boje samo iz `app/globals.css`.
-- Slike: mali portret na početnoj i jedan snimak ekrana na strani javnog sajta. Bez ukrasnih slika, senki i animacija.
-- Na početnu ide samo ono što poslodavac traži: ko sam, izabrani projekti, iskustvo, veštine, kontakt. Novi sadržaj ide na podstrane.
+- Minimalistički, koncizan i jasan. Dve verzije su odbijene 25.12.2026. i ne vraćaju se: papiri i fascikle sa velikom fotografijom i animacijama, i raspored „naziv levo, tekst desno“ (ličio je na CV i imao previše teksta).
+- Sajt je pregled, ne CV: veštine su kartice sa oznakama, poslovi su vremenska osa, a projekti pločice. Tekst je najviše jedna do dve kratke rečenice po stavci; pojedinosti idu na podstrane.
+- Početna redom: ko sam, šta umem, gde sam radio, šta sam radio, ko sam kao osoba, kontakt.
+- Pločica projekta (`PlociceProjekata`): snimak javnog sajta ili „pre → posle“ (`plocica` u `projects-data.ts`) za interne sisteme.
+- Bela podloga, jedan font (Instrument Sans), jedna zelena za ono što je najvažnije, boje samo iz `app/globals.css`. Bez ukrasnih slika, senki i animacija. Portret je mali.
+- Veštine su samo u `vestine` u `lib/oblasti.ts`. Ne prikazuju se procentima ni ocenama.
 - Prekidač SR | EN je u zaglavlju svake strane i vodi na istu stranu na drugom jeziku.
 
 ## Arhitektura komponenti

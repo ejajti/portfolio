@@ -6,7 +6,7 @@ import { tekstovi } from "@/lib/tekstovi";
 
 const t = tekstovi.sr.oMeni;
 
-export const metadata: Metadata = metapodaci({ jezik: "sr", naslov: t.naslov, opis: t.uvod, putanja: rute.oMeni });
+export const metadata: Metadata = metapodaci({ jezik: "sr", naslov: t.naslov, opis: tekstovi.sr.pocetna.opis, putanja: rute.oMeni });
 
 export default function Page() {
   return <OMeniStrana jezik="sr" />;

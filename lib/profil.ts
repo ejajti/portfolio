@@ -1,5 +1,4 @@
 import type { Spisak, Tekst } from "./i18n";
-import type { OblastId } from "./oblasti";
 
 /**
  * Jedini izvor činjenica o Mihajlu (metapodaci, JSON-LD, O meni, kontakt,
@@ -33,7 +32,13 @@ export interface Posao {
   firma: string;
   uloga: Tekst;
   period: Tekst;
+  /** Godine kao decimalni broj, za crtu na vremenskoj osi. Bez `doKad`: traje i danas. */
+  odKad: number;
+  doKad?: number;
+  /** Jedna do dve kratke rečenice: šta sam tamo radio. */
   opis: Tekst;
+  alati: string[];
+  /** Pojedinosti za stranu O meni. */
   stavke: Spisak;
 }
 
@@ -43,22 +48,24 @@ export const iskustvo: Posao[] = [
     firma: "ejajti",
     uloga: { sr: "Suosnivač", en: "Co-founder" },
     period: { sr: "2026 – danas", en: "2026 – present" },
+    odKad: 2026,
     opis: {
-      sr: "Dvočlani studio za poslovne aplikacije, automatizaciju i sajtove. Na svakom projektu radimo kolega i ja zajedno. Devet projekata je u upotrebi, a tri su u izradi.",
-      en: "A two-person studio for business applications, automation and websites. My colleague and I work on every project together. Nine projects are in use and three are in progress.",
+      sr: "Studio koji vodim sa kolegom. Devet projekata u upotrebi, tri u izradi.",
+      en: "A studio I run with a colleague. Nine projects in use, three in progress.",
     },
+    alati: ["Claude Code", "Next.js", "PostgreSQL", "n8n"],
     stavke: {
       sr: [
-        "Razgovaram sa klijentima i sa ljudima koji posao rade, pa od toga pišemo specifikaciju i poslovna pravila.",
-        "Vodim AI agenta (Claude Code) koji piše kod: šta se pravi, kojim redom i po kojim pravilima.",
-        "Pregledam izvoze iz poslovnog programa klijenta (ERP) i proveravam da li se brojevi u izveštajima slažu sa izvorom.",
-        "Proveravam da li je rešenje ono što je klijent tražio, puštam ga u rad i obučavam ljude koji ga koriste.",
+        "Razgovaram sa klijentima i pišem specifikaciju.",
+        "Vodim AI agenta (Claude Code) koji piše kod.",
+        "Proveravam brojeve u izveštajima prema izvozu iz ERP-a.",
+        "Puštam rešenje u rad i obučavam ljude.",
       ],
       en: [
-        "I talk to clients and to the people who do the work, and we turn that into a specification and business rules.",
-        "I lead the AI agent (Claude Code) that writes the code: what gets built, in what order and by which rules.",
-        "I review exports from the client’s business software (ERP) and check that the numbers in reports match the source.",
-        "I check that the solution is what the client asked for, put it into use and train the people who work with it.",
+        "I talk to clients and write the specification.",
+        "I lead the AI agent (Claude Code) that writes the code.",
+        "I check the numbers in reports against the ERP export.",
+        "I put the solution into use and train people.",
       ],
     },
   },
@@ -66,22 +73,25 @@ export const iskustvo: Posao[] = [
     firma: "XBP Global",
     uloga: { sr: "Softverski developer, praksa", en: "Software Developer Intern" },
     period: { sr: "avgust 2025 – avgust 2026", en: "August 2025 – August 2026" },
+    odKad: 2025.58,
+    doKad: 2026.67,
     opis: {
-      sr: "Godinu dana u Java timu od sedam programera, u Beogradu.",
-      en: "One year in a Java team of seven developers in Belgrade.",
+      sr: "Program u Javi koji XML fajlove automatski upisuje u bazu.",
+      en: "A Java program that loads XML files into a database automatically.",
     },
+    alati: ["Java", "MySQL", "PostgreSQL", "Docker"],
     stavke: {
       sr: [
-        "Napisao sam program u Javi 17 koji prati folder, nove XML fajlove upisuje u MySQL bazu i pravi CSV, PDF i ZIP izlaz.",
-        "Automatizovao sam build dva povezana projekta kroz Ant, tako da jedna komanda radi sve, od prevođenja do pokretanja.",
-        "Radio sam sa PostgreSQL bazama, Docker-om i alatima Maven i Gradle.",
-        "Prošao sam obuku za Plexus, platformu firme za poslovne procese: model podataka, tokovi rada, pravila i rokovi.",
+        "Program u Javi 17: prati folder, upisuje XML u MySQL i pravi CSV, PDF i ZIP.",
+        "Build dva povezana projekta jednom komandom, kroz Ant.",
+        "Rad sa PostgreSQL bazama, Docker-om, Maven-om i Gradle-om.",
+        "Obuka za Plexus, platformu firme za poslovne procese.",
       ],
       en: [
-        "I wrote a Java 17 program that watches a folder, loads new XML files into a MySQL database and produces CSV, PDF and ZIP output.",
-        "I automated the build of two linked projects with Ant, so that one command does everything from compiling to running.",
-        "I worked with PostgreSQL databases, Docker, Maven and Gradle.",
-        "I completed training on Plexus, the company’s business process platform: data model, workflows, rules and deadlines.",
+        "A Java 17 program: watches a folder, loads XML into MySQL and produces CSV, PDF and ZIP.",
+        "The build of two linked projects with one command, using Ant.",
+        "Work with PostgreSQL databases, Docker, Maven and Gradle.",
+        "Training on Plexus, the company’s business process platform.",
       ],
     },
   },
@@ -89,42 +99,41 @@ export const iskustvo: Posao[] = [
     firma: "NovaDefense",
     uloga: { sr: "Junior SOC analitičar", en: "Junior SOC Analyst" },
     period: { sr: "oktobar 2024 – maj 2025", en: "October 2024 – May 2025" },
+    odKad: 2024.75,
+    doKad: 2025.42,
     opis: {
-      sr: "Centar za bezbednosni nadzor (SOC), koji prati oko 1.000 uređaja velikih firmi.",
-      en: "A security operations centre (SOC) that monitors about 1,000 devices of large companies.",
+      sr: "Bezbednosni alarmi, oko 30 dnevno u timu.",
+      en: "Security alerts, about 30 a day in a team.",
     },
+    alati: ["Microsoft Azure", "Sentinel", "Defender", "Entra ID"],
     stavke: {
       sr: [
-        "Radio sam na platformi Microsoft Azure, sa alatima Microsoft Sentinel, Microsoft Defender i Entra ID.",
-        "Pregledao sam bezbednosne alarme u timu koji je obrađivao oko 30 alarma dnevno.",
-        "Istraživao sam sumnjive adrese, fajlove i phishing mejlove i procenjivao koje slučajeve treba proslediti starijim kolegama.",
-        "Nalaze sam dokumentovao tako da kolege mogu odmah da postupe.",
+        "Nadzor oko 1.000 uređaja velikih firmi, na platformi Microsoft Azure.",
+        "Istraživanje sumnjivih adresa, fajlova i phishing mejlova.",
+        "Procena koje slučajeve treba proslediti starijim kolegama.",
+        "Dokumentovanje nalaza.",
       ],
       en: [
-        "I worked in Microsoft Azure with Microsoft Sentinel, Microsoft Defender and Entra ID.",
-        "I reviewed security alerts in a team that handled about 30 alerts a day.",
-        "I investigated suspicious addresses, files and phishing emails and judged which cases to pass on to senior colleagues.",
-        "I documented findings so that colleagues could act on them straight away.",
+        "Monitoring about 1,000 devices of large companies, in Microsoft Azure.",
+        "Investigating suspicious addresses, files and phishing emails.",
+        "Judging which cases to pass on to senior colleagues.",
+        "Documenting the findings.",
       ],
     },
   },
 ];
 
 export const obrazovanje = {
+  kratko: { sr: "FON", en: "FON" },
   skola: {
-    sr: "Fakultet organizacionih nauka (FON), Univerzitet u Beogradu",
-    en: "Faculty of Organisational Sciences (FON), University of Belgrade",
+    sr: "Fakultet organizacionih nauka, Univerzitet u Beogradu",
+    en: "Faculty of Organisational Sciences, University of Belgrade",
   },
-  smer: {
-    sr: "Osnovne akademske studije, Informacioni sistemi i tehnologije",
-    en: "BSc, Information Systems and Technologies",
-  },
+  smer: { sr: "Informacioni sistemi i tehnologije", en: "Information Systems and Technologies" },
   period: { sr: "2021 – 2026", en: "2021 – 2026" },
-  detalj: {
-    sr: "240 ESPB, diplomirao u septembru 2026.",
-    en: "240 ECTS, graduated in September 2026",
-  },
-} satisfies Record<string, Tekst>;
+  odKad: 2021.75,
+  doKad: 2026.7,
+} satisfies Record<string, Tekst | number>;
 
 export const sertifikati: { naziv: string; izdavac: string; datum: Tekst }[] = [
   {
@@ -142,57 +151,6 @@ export const sertifikati: { naziv: string; izdavac: string; datum: Tekst }[] = [
 export const govorniJezici: { jezik: Tekst; nivo: Tekst }[] = [
   { jezik: { sr: "Srpski", en: "Serbian" }, nivo: { sr: "maternji", en: "native" } },
   { jezik: { sr: "Engleski", en: "English" }, nivo: { sr: "C1", en: "C1" } },
-];
-
-/** `oblast` je strana na kojoj se vidi više o toj grupi veština. */
-export const vestine: { naziv: Tekst; oblast?: OblastId; stavke: Spisak }[] = [
-  {
-    naziv: { sr: "Automatizacija i AI", en: "Automation and AI" },
-    oblast: "automatizacija",
-    stavke: {
-      sr: ["Claude Code", "Claude API", "n8n", "Python"],
-      en: ["Claude Code", "Claude API", "n8n", "Python"],
-    },
-  },
-  {
-    naziv: { sr: "Poslovni procesi", en: "Business processes" },
-    oblast: "procesi",
-    stavke: {
-      sr: ["Razgovor sa korisnicima", "specifikacija", "poslovna pravila", "puštanje u rad", "obuka"],
-      en: ["User interviews", "specification", "business rules", "go-live", "training"],
-    },
-  },
-  {
-    naziv: { sr: "Podaci", en: "Data" },
-    oblast: "podaci",
-    stavke: {
-      sr: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML, CSV i PDF", "izvozi iz ERP-a"],
-      en: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML, CSV and PDF", "ERP exports"],
-    },
-  },
-  {
-    naziv: { sr: "Programiranje", en: "Programming" },
-    oblast: "razvoj",
-    stavke: {
-      sr: ["JavaScript", "TypeScript", "Python", "Java", "React", "Next.js", "Node.js", "HTML i CSS"],
-      en: ["JavaScript", "TypeScript", "Python", "Java", "React", "Next.js", "Node.js", "HTML and CSS"],
-    },
-  },
-  {
-    naziv: { sr: "Bezbednost i cloud", en: "Security and cloud" },
-    oblast: "bezbednost",
-    stavke: {
-      sr: ["Microsoft Azure", "Microsoft Sentinel", "Microsoft Defender", "Entra ID", "SIEM i XDR", "Cloudflare", "Vercel"],
-      en: ["Microsoft Azure", "Microsoft Sentinel", "Microsoft Defender", "Entra ID", "SIEM and XDR", "Cloudflare", "Vercel"],
-    },
-  },
-  {
-    naziv: { sr: "Alati za razvoj", en: "Development tools" },
-    stavke: {
-      sr: ["Git", "GitHub Actions", "Docker", "Maven", "Gradle", "Ant"],
-      en: ["Git", "GitHub Actions", "Docker", "Maven", "Gradle", "Ant"],
-    },
-  },
 ];
 
 /** Za schema.org `knowsAbout`. */

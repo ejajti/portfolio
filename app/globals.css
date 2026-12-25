@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Minimalan sajt: bela podloga, jedan font, jedna boja za dugme i dodir linka.
+ * Minimalan sajt: bela podloga, jedan font, jedna zelena. Zelena ističe ono
+ * što je najvažnije: dugme, glavnu oblast i rezultat na pločici projekta.
  * Sve boje su ovde; u komponentama se koriste samo ova imena.
  */
 @theme {
@@ -10,6 +11,8 @@
   --color-mastilo: #17201d;
   --color-tiho: #5a6561;
   --color-linija: #e1e6e4;
+  --color-podloga: #f2f5f4;
+  --color-svetlo: #e2efe9;
   --color-akcenat: #1d6a54;
   --color-greska: #a3261d;
 }
@@ -60,7 +63,7 @@
 @layer components {
   .okvir {
     width: 100%;
-    max-width: 60rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -75,6 +78,82 @@
   .veza:hover {
     color: var(--color-akcenat);
     text-decoration-color: currentColor;
+  }
+
+  /* Link koji pokriva celu karticu; roditelj mora biti position: relative. */
+  .celo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+  }
+
+  .kartica {
+    position: relative;
+    border-radius: 0.5rem;
+    background: var(--color-podloga);
+    padding: 1.25rem 1.25rem 1.375rem;
+    transition: background-color 150ms;
+  }
+
+  .kartica:has(.celo):hover {
+    background: var(--color-linija);
+  }
+
+  .kartica-sada {
+    background: var(--color-svetlo);
+  }
+
+  .kartica-istaknuta,
+  .kartica-istaknuta:has(.celo):hover {
+    background: var(--color-akcenat);
+    color: #fff;
+  }
+
+  .oznaka {
+    border-radius: 0.25rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-linija);
+    padding: 0.125rem 0.5rem;
+    color: var(--color-mastilo);
+    font-size: 0.875rem;
+  }
+
+  .traka {
+    overflow: hidden;
+    border-radius: 0.25rem;
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .plocica {
+    position: relative;
+  }
+
+  .plocica-slika {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--color-linija);
+    border-radius: 0.5rem;
+    background: var(--color-podloga);
+    transition: border-color 150ms;
+  }
+
+  @media (width >= 40rem) {
+    .plocica-slika {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .plocica:hover .plocica-slika {
+    border-color: var(--color-akcenat);
+  }
+
+  .plocica:hover h3 {
+    color: var(--color-akcenat);
   }
 
   .dugme {

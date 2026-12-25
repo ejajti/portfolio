@@ -36,6 +36,9 @@ export interface Project {
   /** Snimak početne strane, samo za javne sajtove. */
   slika?: string;
   tok?: Tok;
+  /** Šta piše na pločici projekta koji nema javni snimak ekrana. */
+  plocica?: { od?: Tekst; do: Tekst };
+  uIzradi?: true;
 }
 
 const STATUS = {
@@ -45,13 +48,13 @@ const STATUS = {
 } satisfies Record<string, Tekst>;
 
 const DEO_APLIKACIJA: Tekst = {
-  sr: "Razgovori sa vlasnikom, specifikacija i poslovna pravila, vođenje AI agenta koji piše kod, provera rešenja sa klijentom, puštanje u rad i obuka ljudi koji ga koriste. Radili smo kolega i ja, zajedno.",
-  en: "Talks with the owner, the specification and business rules, leading the AI agent that writes the code, checking the solution with the client, go-live and training of the people who use it. My colleague and I worked on it together.",
+  sr: "Razgovori sa vlasnikom, specifikacija, vođenje AI agenta koji piše kod, provera, puštanje u rad i obuka. Radili smo kolega i ja, zajedno.",
+  en: "Talks with the owner, the specification, leading the AI agent that writes the code, checking, go-live and training. My colleague and I worked on it together.",
 };
 
 const DEO_SAJT: Tekst = {
-  sr: "Dogovor sa klijentom o cilju i sadržaju sajta, vođenje AI agenta koji piše kod, provera rešenja sa klijentom i puštanje u rad. Radili smo kolega i ja, zajedno.",
-  en: "Agreeing the goal and content of the site with the client, leading the AI agent that writes the code, checking the solution with the client and go-live. My colleague and I worked on it together.",
+  sr: "Dogovor sa klijentom, vođenje AI agenta koji piše kod, provera i puštanje u rad. Radili smo kolega i ja, zajedno.",
+  en: "Agreement with the client, leading the AI agent that writes the code, checking and go-live. My colleague and I worked on it together.",
 };
 
 export const projects: Project[] = [
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     kontekst: { sr: "Velika firma, Beograd", en: "Large company, Belgrade" },
     period: { sr: "2026.", en: "2026" },
     status: { sr: "U svakodnevnoj upotrebi", en: "In daily use" },
+    plocica: { od: { sr: "45 minuta dnevno", en: "45 minutes a day" }, do: { sr: "3 minuta", en: "3 minutes" } },
     kratko: {
       sr: "Alat čita PDF izveštaje o prisustvu i sam upisuje dolaske i odlaske u mesečnu Excel tabelu.",
       en: "A tool that reads PDF attendance reports and fills in arrivals and departures in the monthly Excel sheet.",
@@ -113,6 +117,7 @@ export const projects: Project[] = [
     kontekst: { sr: "Interni alat studija", en: "Internal studio tool" },
     period: { sr: "novembar 2026.", en: "November 2026" },
     status: { sr: "Interni alat", en: "Internal tool" },
+    plocica: { od: { sr: "Grad i delatnost", en: "City and trade" }, do: { sr: "Popunjena tabela", en: "A filled sheet" } },
     kratko: {
       sr: "Za izabrani grad i delatnost tok sam prikuplja javne podatke o firmama i upisuje ih u Google tabelu.",
       en: "For a chosen city and trade, the workflow collects public data on companies and writes it to a Google Sheet.",
@@ -159,6 +164,7 @@ export const projects: Project[] = [
     kontekst: { sr: "XBP Global, praksa", en: "XBP Global, internship" },
     period: { sr: "2025 – 2026.", en: "2025 – 2026" },
     status: { sr: "Završeno na praksi", en: "Completed during internship" },
+    plocica: { od: { sr: "XML fajl u folderu", en: "XML file in a folder" }, do: { sr: "Baza, CSV i PDF", en: "Database, CSV and PDF" } },
     kratko: {
       sr: "Program u Javi prati folder, svaki novi XML fajl upisuje u bazu i odmah pravi CSV, PDF i ZIP izlaz.",
       en: "A Java program that watches a folder, loads every new XML file into a database and produces CSV, PDF and ZIP output.",
@@ -205,6 +211,8 @@ export const projects: Project[] = [
     kontekst: { sr: "Upravnik stambenih zgrada, Beograd", en: "Building management company, Belgrade" },
     period: { sr: "novembar 2026 – danas", en: "November 2026 – present" },
     status: { sr: "U izradi, prva verzija", en: "In progress, first version" },
+    plocica: { od: { sr: "PDF izvod iz banke", en: "PDF bank statement" }, do: { sr: "Excel tabela", en: "Excel sheet" } },
+    uIzradi: true,
     kratko: {
       sr: "Alat čita PDF izvode iz banke i svaku stavku upisuje u Excel tabelu zgrade.",
       en: "A tool that reads PDF bank statements and writes every item into the building’s Excel sheet.",
@@ -248,6 +256,7 @@ export const projects: Project[] = [
     kontekst: { sr: "Firma iz Srbije", en: "Company in Serbia" },
     period: { sr: "oktobar 2026 – danas", en: "October 2026 – present" },
     status: STATUS.uUpotrebi,
+    plocica: { od: { sr: "Poziv kancelariji", en: "A call to the office" }, do: { sr: "Ponuda sa telefona", en: "A quote from the phone" } },
     kratko: {
       sr: "Komercijalisti sa telefona planiraju posete i izdaju ponude pravo u poslovni program firme.",
       en: "Sales reps plan visits and issue quotes from the phone, straight into the company’s business software.",
@@ -297,6 +306,8 @@ export const projects: Project[] = [
     kontekst: { sr: "Trgovinska firma, Crna Gora", en: "Trading company, Montenegro" },
     period: { sr: "oktobar 2026 – danas", en: "October 2026 – present" },
     status: { sr: "U izradi, delovi u upotrebi", en: "In progress, parts in use" },
+    plocica: { od: { sr: "Oko 10 Excel izveštaja", en: "About 10 Excel reports" }, do: { sr: "Jedna aplikacija", en: "One application" } },
+    uIzradi: true,
     kratko: {
       sr: "Aplikacija korak po korak zamenjuje oko 10 ručno pravljenih Excel izveštaja o prodaji, cenama, nabavci i novcu.",
       en: "An application that is replacing, step by step, about 10 hand-made Excel reports on sales, prices, purchasing and cash.",
@@ -347,6 +358,7 @@ export const projects: Project[] = [
     kontekst: { sr: "Teretana, Crna Gora", en: "Gym, Montenegro" },
     period: { sr: "septembar 2026 – danas", en: "September 2026 – present" },
     status: STATUS.uUpotrebi,
+    plocica: { od: { sr: "Papir i četiri Excel tabele", en: "Paper and four Excel files" }, do: { sr: "Jedan sistem", en: "One system" } },
     kratko: {
       sr: "Jedan sistem za članarine, dolaske, kasu, zalihe i finansije zamenio je papir i četiri Excel tabele.",
       en: "One system for memberships, visits, till, stock and finance replaced paper and four Excel files.",
@@ -394,6 +406,7 @@ export const projects: Project[] = [
     kontekst: { sr: "Kombi prevoz putnika, Beograd", en: "Passenger van company, Belgrade" },
     period: { sr: "avgust – novembar 2026.", en: "August – November 2026" },
     status: STATUS.uUpotrebi,
+    plocica: { od: { sr: "Viber grupa", en: "A Viber group" }, do: { sr: "Zajednička knjiga", en: "One shared book" } },
     kratko: {
       sr: "Zajednička knjiga rezervacija na telefonu zamenila je slanje svake rezervacije u Viber grupu.",
       en: "A shared booking book on the phone replaced posting every booking into a Viber group.",
@@ -708,6 +721,8 @@ export const projects: Project[] = [
     kontekst: { sr: "Upravnik stambenih zgrada, Beograd", en: "Building management company, Belgrade" },
     period: { sr: "novembar 2026 – danas", en: "November 2026 – present" },
     status: STATUS.uIzradi,
+    plocica: { do: { sr: "Kalkulator cene i prijava kvara", en: "Price calculator and fault reports" } },
+    uIzradi: true,
     kratko: {
       sr: "Sajt sa kalkulatorom okvirne cene, prijavom kvara za stanare i vodičima kroz Zakon o stanovanju.",
       en: "A website with a price calculator, fault reporting for residents and guides to the housing law.",

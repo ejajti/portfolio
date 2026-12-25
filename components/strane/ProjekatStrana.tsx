@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import Oznake from "@/components/Oznake";
 import NaslovStrane from "@/components/okvir/NaslovStrane";
 import Odeljak from "@/components/okvir/Odeljak";
 import Okvir from "@/components/okvir/Okvir";
@@ -34,7 +35,7 @@ export default function ProjekatStrana({ projekat: p, jezik }: ProjekatStranaPro
       <article>
         <NaslovStrane naslov={p.naziv[jezik]}>
           <p>{p.kratko[jezik]}</p>
-          <ul className="mt-5 flex flex-wrap gap-x-6 text-base">
+          <ul className="mt-3 flex flex-wrap gap-x-6 text-base text-tiho">
             <li>{p.kontekst[jezik]}</li>
             <li>{p.period[jezik]}</li>
             <li>{p.status[jezik]}</li>
@@ -47,46 +48,40 @@ export default function ProjekatStrana({ projekat: p, jezik }: ProjekatStranaPro
           ) : null}
         </NaslovStrane>
 
-        <Odeljak id="problem" naslov={t.projekat.problem}>
-          <p className="max-w-[38rem]">{p.problem[jezik]}</p>
+        {p.tok ? <TokPosla tok={p.tok} jezik={jezik} /> : null}
+        {p.slika ? (
+          <Image
+            src={p.slika}
+            alt={`${t.projekat.slikaAlt} ${p.naziv[jezik]}`}
+            width={1600}
+            height={1000}
+            preload
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="h-auto w-full max-w-[45rem] rounded-lg border border-linija"
+          />
+        ) : null}
+
+        <Odeljak id="rezultat" naslov={t.projekat.rezultat}>
+          <p className="max-w-[42rem] text-xl leading-normal">{p.rezultat[jezik]}</p>
         </Odeljak>
         <Odeljak id="resenje" naslov={t.projekat.resenje}>
-          <ul className="grid max-w-[38rem] list-disc gap-2 pl-5 marker:text-tiho">
+          <ul className="grid max-w-[62rem] list-disc gap-x-12 gap-y-3 pl-5 marker:text-tiho md:grid-cols-2">
             {p.resenje[jezik].map((stavka) => (
               <li key={stavka}>{stavka}</li>
             ))}
           </ul>
-          {p.slika ? (
-            <Image
-              src={p.slika}
-              alt={`${t.projekat.slikaAlt} ${p.naziv[jezik]}`}
-              width={1600}
-              height={1000}
-              sizes="(min-width: 640px) 608px, 100vw"
-              className="mt-8 h-auto w-full max-w-[38rem] rounded-md border border-linija"
-            />
-          ) : null}
-        </Odeljak>
-        {p.tok ? (
-          <Odeljak id="tok" naslov={t.projekat.tok}>
-            <TokPosla tok={p.tok} jezik={jezik} />
-          </Odeljak>
-        ) : null}
-        <Odeljak id="rezultat" naslov={t.projekat.rezultat}>
-          <p className="max-w-[38rem] font-medium">{p.rezultat[jezik]}</p>
         </Odeljak>
         <Odeljak id="moj-deo" naslov={t.projekat.mojDeo}>
-          <p className="max-w-[38rem]">{p.mojDeo[jezik]}</p>
+          <p className="mb-5 max-w-[42rem]">{p.mojDeo[jezik]}</p>
+          <Oznake stavke={p.stack} />
         </Odeljak>
-        <Odeljak id="tehnologije" naslov={t.projekat.tehnologije}>
-          <p>{p.stack.join(", ")}</p>
-        </Odeljak>
-        <Odeljak id="sledeci" naslov={t.projekat.sledeci}>
-          <div className="flex flex-wrap justify-between gap-x-7 gap-y-1">
-            <Link href={putanjaProjekta(sledeci.slug)[jezik]} className="veza -my-0.5 py-0.5">{sledeci.naziv[jezik]}</Link>
-            <Link href={rute.projekti[jezik]} className="veza -my-0.5 py-0.5">{t.projekat.svi}</Link>
-          </div>
-        </Odeljak>
+
+        <nav aria-label={t.projekti.naslov} className="flex flex-wrap justify-between gap-x-7 gap-y-1 py-6">
+          <Link href={rute.projekti[jezik]} className="veza py-1">{t.projekat.svi}</Link>
+          <Link href={putanjaProjekta(sledeci.slug)[jezik]} className="veza py-1">
+            {t.projekat.sledeci}: {sledeci.naziv[jezik]}
+          </Link>
+        </nav>
       </article>
     </Okvir>
   );

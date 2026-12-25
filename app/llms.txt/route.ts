@@ -12,7 +12,6 @@ import {
   TELEFON,
   iskustvo,
   obrazovanje,
-  vestine,
 } from "@/lib/profil";
 import { projects } from "@/lib/projects-data";
 
@@ -39,7 +38,7 @@ export function GET() {
 
 - [Početna](${BASE_URL}${rute.pocetna.sr}): Ko sam, šta znam i šta sam radio.
 - [Projekti](${BASE_URL}${rute.projekti.sr}): Svi projekti, sa linkom na detalje svakog.
-- [O meni](${BASE_URL}${rute.oMeni.sr}): Iskustvo, obrazovanje, sertifikati, veštine i jezici.
+- [O meni](${BASE_URL}${rute.oMeni.sr}): Kako radim, iskustvo, obrazovanje, sertifikati i jezici.
 - [Kontakt](${BASE_URL}${rute.kontakt.sr}): Forma i kontakt podaci.
 - [CV na srpskom](${BASE_URL}${CV.sr})
 - [English version](${BASE_URL}${rute.pocetna.en}): The same site in English.
@@ -55,11 +54,11 @@ ${iskustvo.map((p) => `- ${p.firma}, ${p.uloga.sr} (${p.period.sr}): ${p.opis.sr
 
 ## Obrazovanje
 
-- ${obrazovanje.skola.sr}: ${obrazovanje.smer.sr}, ${obrazovanje.period.sr}, ${obrazovanje.detalj.sr}
+- ${obrazovanje.skola.sr}: ${obrazovanje.smer.sr}, ${obrazovanje.period.sr}
 
 ## Znanja i alati
 
-${vestine.map((g) => `- ${g.naziv.sr}: ${g.stavke.sr.join(", ")}`).join("\n")}
+${oblasti.map((o) => `- ${o.naziv.sr}: ${o.vestine.sr.join(", ")}`).join("\n")}
 
 ## Projekti
 
