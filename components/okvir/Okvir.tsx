@@ -1,7 +1,6 @@
 import Podnozje from "./Podnozje";
 import Zaglavlje from "./Zaglavlje";
 import type { Jezik, Strana, Tekst } from "@/lib/i18n";
-import { tekstovi } from "@/lib/tekstovi";
 
 interface OkvirProps {
   jezik: Jezik;
@@ -15,14 +14,8 @@ interface OkvirProps {
 export default function Okvir({ jezik, putanja, strana, children }: OkvirProps) {
   return (
     <>
-      <a
-        href="#sadrzaj"
-        className="dugme sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
-      >
-        {tekstovi[jezik].nav.preskoci}
-      </a>
       <Zaglavlje jezik={jezik} putanja={putanja} strana={strana} />
-      <main id="sadrzaj" tabIndex={-1} className="okvir outline-none">
+      <main className="okvir">
         {children}
       </main>
       <Podnozje jezik={jezik} />

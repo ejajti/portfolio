@@ -2,7 +2,7 @@ import type { Jezik } from "./i18n";
 
 /** Tekstovi interfejsa. Činjenice o radu su u profil.ts, oblasti.ts i projects-data.ts. */
 const sr = {
-  nav: { projekti: "Projekti", oMeni: "O meni", kontakt: "Kontakt", glavna: "Glavna navigacija", preskoci: "Pređi na sadržaj", jezik: "Jezik sajta" },
+  nav: { projekti: "Projekti", oMeni: "O meni", kontakt: "Kontakt", glavna: "Glavna navigacija", jezik: "Jezik sajta" },
   naziv: "Srpski",
   preuzmiCv: "Preuzmite CV",
   noviProzor: "otvara se u novoj kartici",
@@ -92,7 +92,7 @@ const sr = {
 type Tekstovi = typeof sr;
 
 const en: Tekstovi = {
-  nav: { projekti: "Projects", oMeni: "About", kontakt: "Contact", glavna: "Main navigation", preskoci: "Skip to content", jezik: "Site language" },
+  nav: { projekti: "Projects", oMeni: "About", kontakt: "Contact", glavna: "Main navigation", jezik: "Site language" },
   naziv: "English",
   preuzmiCv: "Download CV",
   noviProzor: "opens in a new tab",
