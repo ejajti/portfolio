@@ -122,7 +122,9 @@
   .traka {
     overflow: hidden;
     border-radius: 0.25rem;
+    background: var(--color-akcenat);
     padding: 0.1875rem 0.625rem;
+    color: #fff;
     font-size: 0.875rem;
     font-weight: 500;
     white-space: nowrap;

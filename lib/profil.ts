@@ -131,9 +131,7 @@ export const obrazovanje = {
   },
   smer: { sr: "Informacioni sistemi i tehnologije", en: "Information Systems and Technologies" },
   period: { sr: "2021 – 2026", en: "2021 – 2026" },
-  odKad: 2021.75,
-  doKad: 2026.7,
-} satisfies Record<string, Tekst | number>;
+} satisfies Record<string, Tekst>;
 
 export const sertifikati: { naziv: string; izdavac: string; datum: Tekst }[] = [
   {
