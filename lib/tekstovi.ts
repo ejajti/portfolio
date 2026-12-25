@@ -9,7 +9,7 @@ const sr = {
   pocetna: {
     opis: "Diplomirao sam informacione sisteme na FON-u. Najviše volim da posao koji neko radi ručno pretvorim u program.",
     cinjenice: ["Beograd", "Engleski C1", "Otvoren za stalni posao"],
-    umem: "Šta umem",
+    umem: "Iskustvo",
     gde: "Gde sam radio",
     uradio: "Šta sam radio",
     koSam: "Ko sam",
@@ -107,7 +107,7 @@ const en: Tekstovi = {
   pocetna: {
     opis: "I graduated in information systems in Belgrade. What I like most is turning work that someone does by hand into software.",
     cinjenice: ["Belgrade", "English C1", "Open to a permanent position"],
-    umem: "What I can do",
+    umem: "Experience",
     gde: "Where I have worked",
     uradio: "What I have worked on",
     koSam: "Who I am",
