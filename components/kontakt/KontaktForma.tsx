@@ -17,7 +17,7 @@ export default function KontaktForma({ jezik }: { jezik: Jezik }) {
 
   if (stanje.success) {
     return (
-      <p role="status" className="bg-zad p-5 text-uvod font-semibold">
+      <p role="status" className="rounded-md border border-akcenat p-4 font-medium">
         {stanje.message}
       </p>
     );
@@ -28,11 +28,11 @@ export default function KontaktForma({ jezik }: { jezik: Jezik }) {
       <input type="hidden" name="jezik" value={jezik} />
 
       {stanje.message ? (
-        <p role="alert" className="bg-greska p-4 font-semibold text-papir">{stanje.message}</p>
+        <p role="alert" className="rounded-md border border-greska p-4 font-medium text-greska">{stanje.message}</p>
       ) : null}
 
       <div>
-        <label htmlFor="ime" className="font-semibold">{t.ime}</label>
+        <label htmlFor="ime" className="font-medium">{t.ime}</label>
         <input
           id="ime"
           name="ime"
@@ -45,11 +45,11 @@ export default function KontaktForma({ jezik }: { jezik: Jezik }) {
           aria-describedby={greske.ime ? "ime-greska" : undefined}
           className="polje mt-2"
         />
-        {greske.ime ? <p id="ime-greska" className="mt-2 font-semibold text-greska">{greske.ime}</p> : null}
+        {greske.ime ? <p id="ime-greska" className="mt-2 font-medium text-greska">{greske.ime}</p> : null}
       </div>
 
       <div>
-        <label htmlFor="email" className="font-semibold">{t.email}</label>
+        <label htmlFor="email" className="font-medium">{t.email}</label>
         <input
           id="email"
           name="email"
@@ -62,11 +62,11 @@ export default function KontaktForma({ jezik }: { jezik: Jezik }) {
           aria-describedby={greske.email ? "email-greska" : undefined}
           className="polje mt-2"
         />
-        {greske.email ? <p id="email-greska" className="mt-2 font-semibold text-greska">{greske.email}</p> : null}
+        {greske.email ? <p id="email-greska" className="mt-2 font-medium text-greska">{greske.email}</p> : null}
       </div>
 
       <fieldset aria-describedby={greske.tip_interesovanja ? "tip-greska" : undefined}>
-        <legend className="font-semibold">{t.razlog}</legend>
+        <legend className="font-medium">{t.razlog}</legend>
         <div className="mt-2 grid gap-1">
           {TIPOVI_INTERESOVANJA.map((tip) => (
             <label key={tip} className="flex min-h-11 items-center gap-3">
@@ -76,19 +76,19 @@ export default function KontaktForma({ jezik }: { jezik: Jezik }) {
                 value={tip}
                 required
                 defaultChecked={uneto?.tip_interesovanja === tip}
-                className="size-5 accent-mastilo"
+                className="size-5 accent-akcenat"
               />
               {t.razlozi[tip]}
             </label>
           ))}
         </div>
         {greske.tip_interesovanja ? (
-          <p id="tip-greska" className="mt-2 font-semibold text-greska">{greske.tip_interesovanja}</p>
+          <p id="tip-greska" className="mt-2 font-medium text-greska">{greske.tip_interesovanja}</p>
         ) : null}
       </fieldset>
 
       <div>
-        <label htmlFor="poruka" className="font-semibold">{t.poruka}</label>
+        <label htmlFor="poruka" className="font-medium">{t.poruka}</label>
         <textarea
           id="poruka"
           name="poruka"
@@ -100,7 +100,7 @@ export default function KontaktForma({ jezik }: { jezik: Jezik }) {
           aria-describedby={greske.poruka ? "poruka-greska" : undefined}
           className="polje mt-2"
         />
-        {greske.poruka ? <p id="poruka-greska" className="mt-2 font-semibold text-greska">{greske.poruka}</p> : null}
+        {greske.poruka ? <p id="poruka-greska" className="mt-2 font-medium text-greska">{greske.poruka}</p> : null}
       </div>
 
       <button type="submit" disabled={salje} aria-busy={salje} className="dugme justify-self-start">

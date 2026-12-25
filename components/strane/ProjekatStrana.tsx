@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import NaslovStrane from "@/components/okvir/NaslovStrane";
+import Odeljak from "@/components/okvir/Odeljak";
 import Okvir from "@/components/okvir/Okvir";
 import TokPosla from "@/components/projekti/TokPosla";
-import { putanjaOblasti, putanjaProjekta, rute, type Jezik } from "@/lib/i18n";
-import { oblastPoId } from "@/lib/oblasti";
+import { putanjaProjekta, rute, type Jezik } from "@/lib/i18n";
 import { IME } from "@/lib/profil";
 import { projects, type Project } from "@/lib/projects-data";
 import { putanjaJsonLd } from "@/lib/seo";
@@ -30,100 +31,63 @@ export default function ProjekatStrana({ projekat: p, jezik }: ProjekatStranaPro
         ])}
       />
 
-      <article className="rub pt-12 lg:pt-20">
-        <div className="mreza items-end gap-y-6">
-          <h1 className="prvi text-naslov lg:col-span-7!">{p.naziv[jezik]}</h1>
-          <p className="prvi text-uvod lg:col-start-8! lg:col-span-5!">{p.kratko[jezik]}</p>
-        </div>
+      <article>
+        <NaslovStrane naslov={p.naziv[jezik]}>
+          <p>{p.kratko[jezik]}</p>
+          <ul className="mt-5 flex flex-wrap gap-x-6 text-base">
+            <li>{p.kontekst[jezik]}</li>
+            <li>{p.period[jezik]}</li>
+            <li>{p.status[jezik]}</li>
+          </ul>
+          {p.link ? (
+            <a href={p.link} target="_blank" rel="noopener" className="dugme mt-6 text-base">
+              {t.projekat.otvori}
+              <span className="sr-only"> ({t.noviProzor})</span>
+            </a>
+          ) : null}
+        </NaslovStrane>
 
-        <div className="mt-10 lg:mt-14">
+        <Odeljak id="problem" naslov={t.projekat.problem}>
+          <p className="max-w-[38rem]">{p.problem[jezik]}</p>
+        </Odeljak>
+        <Odeljak id="resenje" naslov={t.projekat.resenje}>
+          <ul className="grid max-w-[38rem] list-disc gap-2 pl-5 marker:text-tiho">
+            {p.resenje[jezik].map((stavka) => (
+              <li key={stavka}>{stavka}</li>
+            ))}
+          </ul>
           {p.slika ? (
             <Image
               src={p.slika}
               alt={`${t.projekat.slikaAlt} ${p.naziv[jezik]}`}
               width={1600}
               height={1000}
-              preload
-              sizes="100vw"
-              className="h-auto max-h-[44rem] w-full object-cover object-top"
+              sizes="(min-width: 640px) 608px, 100vw"
+              className="mt-8 h-auto w-full max-w-[38rem] rounded-md border border-linija"
             />
           ) : null}
-          {p.tok ? <TokPosla tok={p.tok} jezik={jezik} /> : null}
-        </div>
-
-        <div className="mreza mt-14 gap-y-12 lg:mt-20">
-          <div className="self-start bg-podloga-2 p-5 sm:p-8 lg:sticky lg:top-6 lg:col-span-4!">
-            <dl className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
-              <Podatak naziv={t.projekat.zaKoga}>{p.kontekst[jezik]}</Podatak>
-              <Podatak naziv={t.projekat.period}>{p.period[jezik]}</Podatak>
-              <Podatak naziv={t.projekat.status}>{p.status[jezik]}</Podatak>
-              <Podatak naziv={t.projekat.tehnologije}>{p.stack.join(", ")}</Podatak>
-              <Podatak naziv={t.projekat.oblasti}>
-                <ul>
-                  {p.oblasti.map((id) => {
-                    const o = oblastPoId(id);
-                    return (
-                      <li key={id}>
-                        <Link href={putanjaOblasti(o.slug)[jezik]} className="veza inline-block py-0.5">
-                          {o.naziv[jezik]}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </Podatak>
-            </dl>
-            {p.link ? (
-              <a href={p.link} target="_blank" rel="noopener" className="dugme mt-7">
-                {t.projekat.otvori}
-                <span className="sr-only"> ({t.noviProzor})</span>
-              </a>
-            ) : null}
+        </Odeljak>
+        {p.tok ? (
+          <Odeljak id="tok" naslov={t.projekat.tok}>
+            <TokPosla tok={p.tok} jezik={jezik} />
+          </Odeljak>
+        ) : null}
+        <Odeljak id="rezultat" naslov={t.projekat.rezultat}>
+          <p className="max-w-[38rem] font-medium">{p.rezultat[jezik]}</p>
+        </Odeljak>
+        <Odeljak id="moj-deo" naslov={t.projekat.mojDeo}>
+          <p className="max-w-[38rem]">{p.mojDeo[jezik]}</p>
+        </Odeljak>
+        <Odeljak id="tehnologije" naslov={t.projekat.tehnologije}>
+          <p>{p.stack.join(", ")}</p>
+        </Odeljak>
+        <Odeljak id="sledeci" naslov={t.projekat.sledeci}>
+          <div className="flex flex-wrap justify-between gap-x-7 gap-y-1">
+            <Link href={putanjaProjekta(sledeci.slug)[jezik]} className="veza -my-0.5 py-0.5">{sledeci.naziv[jezik]}</Link>
+            <Link href={rute.projekti[jezik]} className="veza -my-0.5 py-0.5">{t.projekat.svi}</Link>
           </div>
-
-          <div className="grid gap-12 lg:col-start-6! lg:col-span-7!">
-            <section>
-              <h2 className="text-uvod">{t.projekat.problem}</h2>
-              <p className="mt-3 max-w-[64ch]">{p.problem[jezik]}</p>
-            </section>
-            <section>
-              <h2 className="text-uvod">{t.projekat.resenje}</h2>
-              <ul className="mt-3 grid max-w-[64ch] list-disc gap-2.5 pl-5 marker:text-zad">
-                {p.resenje[jezik].map((stavka) => (
-                  <li key={stavka}>{stavka}</li>
-                ))}
-              </ul>
-            </section>
-            <section>
-              <h2 className="text-uvod">{t.projekat.mojDeo}</h2>
-              <p className="mt-3 max-w-[64ch]">{p.mojDeo[jezik]}</p>
-            </section>
-            <section className="bg-zad p-5 text-mastilo sm:p-8">
-              <h2 className="text-uvod">{t.projekat.rezultat}</h2>
-              <p className="mt-3 text-uvod">{p.rezultat[jezik]}</p>
-            </section>
-          </div>
-        </div>
-
-        <nav aria-label={t.projekat.svi} className="mt-20 grid gap-1.5 lg:mt-28 lg:grid-cols-[1fr_auto]">
-          <Link href={putanjaProjekta(sledeci.slug)[jezik]} className="red grid gap-1 p-5 sm:p-8">
-            <span className="red-tiho">{t.projekat.sledeci}</span>
-            <span className="text-uvod font-semibold">{sledeci.naziv[jezik]}</span>
-          </Link>
-          <Link href={rute.projekti[jezik]} className="red flex items-center p-5 font-semibold sm:p-8">
-            {t.projekat.svi}
-          </Link>
-        </nav>
+        </Odeljak>
       </article>
     </Okvir>
-  );
-}
-
-function Podatak({ naziv, children }: { naziv: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <dt className="text-bledo">{naziv}</dt>
-      <dd>{children}</dd>
-    </div>
   );
 }

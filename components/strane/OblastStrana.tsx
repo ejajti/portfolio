@@ -1,10 +1,12 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import NaslovStrane from "@/components/okvir/NaslovStrane";
+import Odeljak from "@/components/okvir/Odeljak";
 import Okvir from "@/components/okvir/Okvir";
-import RedProjekta from "@/components/projekti/RedProjekta";
+import SpisakProjekata from "@/components/projekti/SpisakProjekata";
 import { putanjaOblasti, rute, type Jezik } from "@/lib/i18n";
 import { oblasti, type Oblast } from "@/lib/oblasti";
-import { IME, iskustvo } from "@/lib/profil";
+import { CV, IME, iskustvo } from "@/lib/profil";
 import { projects } from "@/lib/projects-data";
 import { putanjaJsonLd } from "@/lib/seo";
 import { tekstovi } from "@/lib/tekstovi";
@@ -30,66 +32,58 @@ export default function OblastStrana({ oblast, jezik }: OblastStranaProps) {
           { naziv: oblast.naziv[jezik], putanja: putanja[jezik] },
         ])}
       />
-      <div className="rub pt-12 lg:pt-20">
-        <div className="mreza items-end gap-y-6">
-          <h1 className="prvi text-naslov lg:col-span-6!">{oblast.naziv[jezik]}</h1>
-          <p className="prvi text-uvod lg:col-start-7! lg:col-span-6!">{oblast.kratko[jezik]}</p>
-        </div>
+      <NaslovStrane naslov={oblast.naziv[jezik]}>
+        <p>{oblast.kratko[jezik]}</p>
+        <a href={CV[jezik]} target="_blank" rel="noopener" className="dugme mt-6 text-base">
+          {t.preuzmiCv}
+          <span className="sr-only"> (PDF, {t.noviProzor})</span>
+        </a>
+      </NaslovStrane>
 
-        <div className="mt-12 grid gap-3 lg:mt-16 lg:grid-cols-2">
-          <section className="papir p-5 sm:p-8 lg:p-10">
-            <h2 className="text-uvod">{t.oblast.umem}</h2>
-            <ul className="mt-5 grid list-disc gap-3 pl-5">
-              {oblast.umem[jezik].map((stavka) => (
-                <li key={stavka}>{stavka}</li>
-              ))}
-            </ul>
-            <h2 className="mt-9 text-uvod">{t.oblast.alati}</h2>
-            <p className="mt-2">{oblast.alati.join(", ")}</p>
-          </section>
-
-          <section className="bg-podloga-2 p-5 sm:p-8 lg:p-10">
-            <h2 className="text-uvod">{t.oblast.gde}</h2>
-            <ul className="mt-5 grid gap-7">
-              {oblast.poslovi.map((firma) => {
-                const posao = iskustvo.find((x) => x.firma === firma);
-                if (!posao) return null;
-                return (
-                  <li key={firma}>
-                    <h3>{posao.firma}, {posao.uloga[jezik].toLowerCase().replace("soc", "SOC")}</h3>
-                    <p className="text-bledo">{posao.period[jezik]}</p>
-                    <p className="mt-1">{posao.opis[jezik]}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        </div>
-
-        <section aria-labelledby="projekti-oblasti" className="mt-20 lg:mt-28">
-          <h2 id="projekti-oblasti" className="ulaz text-naslov">{t.oblast.projekti}</h2>
-          <ul className="mt-8 grid gap-1.5">
-            {uOblasti.map((p) => (
-              <RedProjekta key={p.slug.sr} projekat={p} jezik={jezik} />
+      <Odeljak id="umem" naslov={t.oblast.umem}>
+        <ul className="grid max-w-[38rem] list-disc gap-2 pl-5 marker:text-tiho">
+          {oblast.umem[jezik].map((stavka) => (
+            <li key={stavka}>{stavka}</li>
+          ))}
+        </ul>
+      </Odeljak>
+      <Odeljak id="alati" naslov={t.oblast.alati}>
+        <p>{oblast.alati.join(", ")}</p>
+      </Odeljak>
+      <Odeljak id="projekti" naslov={t.oblast.projekti}>
+        <SpisakProjekata
+          jezik={jezik}
+          stavke={uOblasti.map((p) => ({ slug: p.slug, naziv: p.naziv[jezik], opis: p.kratko[jezik], status: p.status[jezik] }))}
+        />
+      </Odeljak>
+      <Odeljak id="gde" naslov={t.oblast.gde}>
+        <ul className="grid gap-4">
+          {oblast.poslovi.map((firma) => {
+            const posao = iskustvo.find((x) => x.firma === firma);
+            if (!posao) return null;
+            return (
+              <li key={firma} className="flex flex-wrap items-baseline justify-between gap-x-6">
+                <h3 className="font-medium">
+                  {posao.firma}{" "}
+                  <span className="ml-1 font-normal text-tiho">{posao.uloga[jezik]}</span>
+                </h3>
+                <p className="text-sm text-tiho">{posao.period[jezik]}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </Odeljak>
+      <Odeljak id="druge" naslov={t.oblast.druge}>
+        <ul className="-mt-1 flex flex-wrap gap-x-7 gap-y-1">
+          {oblasti
+            .filter((o) => o.id !== oblast.id)
+            .map((o) => (
+              <li key={o.id}>
+                <Link href={putanjaOblasti(o.slug)[jezik]} className="veza inline-block py-1">{o.naziv[jezik]}</Link>
+              </li>
             ))}
-          </ul>
-        </section>
-
-        <nav aria-labelledby="druge" className="mt-20">
-          <h2 id="druge" className="text-uvod">{t.oblast.druge}</h2>
-          <ul className="mt-4 flex flex-wrap gap-1.5">
-            {oblasti
-              .filter((o) => o.id !== oblast.id)
-              .map((o) => (
-                <li key={o.id}>
-                  <Link href={putanjaOblasti(o.slug)[jezik]} className="red inline-flex min-h-12 items-center px-5 py-2 font-semibold">
-                    {o.naziv[jezik]}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </nav>
-      </div>
+        </ul>
+      </Odeljak>
     </Okvir>
   );
 }

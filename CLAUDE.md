@@ -11,8 +11,7 @@
 ## Šta sme da piše
 - Sve činjenice su iz glavnog CV-ja. Ništa se ne dodaje, ne zaokružuje i ne pojačava.
 - Projekte studija ejajti Mihajlo i kolega rade zajedno, a kod piše AI agent. `mojDeo` kaže šta je radio Mihajlo: razgovori i specifikacija, vođenje agenta, provera brojeva i rešenja, puštanje u rad i obuka.
-- Imena klijenata internih sistema i nazivi njihovih ERP programa ne idu na sajt ni u repo (repo je javan). Snimci ekrana samo za javne sajtove; interni sistemi dobijaju crtež toka.
-- Podaci u prikazu alata na početnoj su izmišljeni i tako moraju da ostanu.
+- Imena klijenata internih sistema i nazivi njihovih ERP programa ne idu na sajt ni u repo (repo je javan). Snimci ekrana samo za javne sajtove; interni sistemi dobijaju tok posla rečima.
 
 ## Stack
 - Next.js 16 App Router, TypeScript, Tailwind 4, Resend, Vercel.
@@ -25,9 +24,11 @@
 - Opšti CV za preuzimanje je u `public/cv/`. Kad se glavni CV promeni, menjaju se i ovi PDF-ovi i podaci u `lib/`.
 
 ## Dizajn
-- Ideja: evidencioni list koji se više ne popunjava ručno. Tamna podloga, listovi boje papira, žad znači „ovo sada radi sistem“ i glavno dugme na tamnoj podlozi.
-- Jedan font (Piazzolla), boje i veličine samo iz tokena u `app/globals.css`, oštri uglovi, bez senki, gradijenata, tankih linija i ikonica.
-- Pokret je kratak i samo uz `prefers-reduced-motion: no-preference`; tekst nikad ne zavisi od animacije da bi se video.
+- Minimalistički, koncizan i jasan. Prethodna verzija (papiri, fascikle, velika fotografija, arhivska slika, animacije) je odbijena 25.12.2026. i ne vraća se.
+- Jedan raspored za sve strane: naziv odeljka levo, kratak sadržaj desno (`Odeljak`). Bela podloga, jedan font (Instrument Sans), jedna zelena za dugme i link pod mišem, boje samo iz `app/globals.css`.
+- Slike: mali portret na početnoj i jedan snimak ekrana na strani javnog sajta. Bez ukrasnih slika, senki i animacija.
+- Na početnu ide samo ono što poslodavac traži: ko sam, izabrani projekti, iskustvo, veštine, kontakt. Novi sadržaj ide na podstrane.
+- Prekidač SR | EN je u zaglavlju svake strane i vodi na istu stranu na drugom jeziku.
 
 ## Arhitektura komponenti
 - Server components su podrazumevani izbor. `"use client"` koristi se samo kada je zaista neophodno (interaktivnost, browser API-jevi, state, event handleri).

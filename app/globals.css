@@ -1,71 +1,31 @@
 @import "tailwindcss";
 
 /*
- * Ideja: evidencioni list. Papir na tamnozelenoj podlozi, sve je štampano u
- * dve boje. Žad (--zad) ima jedno značenje: ovo sada radi sistem. Koristi se
- * još samo za glavno dugme.
- *
- * Pravila: bez tankih linija, senki i gradijenata. Površine se odvajaju
- * tonom, a delovi strane razmakom. Oštri uglovi svuda.
+ * Minimalan sajt: bela podloga, jedan font, jedna boja za dugme i dodir linka.
+ * Sve boje su ovde; u komponentama se koriste samo ova imena.
  */
-:root {
-  --podloga: #161c1a;
-  --podloga-2: #232c29;
-  --papir: #e3e2da;
-  --papir-2: #d2d2c7;
-  --mastilo: #161c1a;
-  --mastilo-2: #4a514c;
-  --bledo: #a9afa8;
-  --zad: #9fc7b8;
-  --zad-2: #b4d5c9;
-  --greska: #8c1d18;
+@theme {
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
 
-  --rub: clamp(1rem, 2.2vw, 2rem);
-  --razmak: clamp(5.5rem, 11vw, 10rem);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@theme inline {
-  --font-sans: var(--font-piazzolla), Georgia, "Times New Roman", serif;
-
-  --color-podloga: var(--podloga);
-  --color-podloga-2: var(--podloga-2);
-  --color-papir: var(--papir);
-  --color-papir-2: var(--papir-2);
-  --color-mastilo: var(--mastilo);
-  --color-mastilo-2: var(--mastilo-2);
-  --color-bledo: var(--bledo);
-  --color-zad: var(--zad);
-  --color-zad-2: var(--zad-2);
-  --color-greska: var(--greska);
-
-  /* Pet veličina na celom sajtu, plus ime na početnoj. */
-  --text-sitno: 0.9375rem;
-  --text-sitno--line-height: 1.45;
-  --text-telo: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --text-telo--line-height: 1.55;
-  --text-uvod: clamp(1.25rem, 1.12rem + 0.6vw, 1.5625rem);
-  --text-uvod--line-height: 1.35;
-  --text-naslov: clamp(2rem, 1.3rem + 3.1vw, 4rem);
-  --text-naslov--line-height: 1.02;
-  --text-naslov--letter-spacing: -0.025em;
+  --color-mastilo: #17201d;
+  --color-tiho: #5a6561;
+  --color-linija: #e1e6e4;
+  --color-akcenat: #1d6a54;
+  --color-greska: #a3261d;
 }
 
 @layer base {
   html {
-    background: var(--podloga);
-    scroll-padding-top: 1.5rem;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--podloga);
-    color: var(--papir);
+    background: #fff;
+    color: var(--color-mastilo);
     font-family: var(--font-sans);
-    font-size: var(--text-telo);
-    line-height: 1.55;
-    font-optical-sizing: auto;
-    font-variant-numeric: lining-nums;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -73,316 +33,84 @@
   h2,
   h3 {
     font-weight: 600;
+    line-height: 1.25;
     text-wrap: balance;
   }
 
-  p {
+  h3 {
+    line-height: 1.5;
+  }
+
+  p,
+  li {
     text-wrap: pretty;
   }
 
-  ::selection {
-    background: var(--zad);
-    color: var(--mastilo);
+  :focus-visible {
+    outline: 2px solid var(--color-akcenat);
+    outline-offset: 3px;
   }
 
-  :focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
+  ::selection {
+    background: var(--color-akcenat);
+    color: #fff;
   }
 }
 
 @layer components {
-  .rub {
-    padding-inline: var(--rub);
-  }
-
-  .odeljak {
-    margin-top: var(--razmak);
-  }
-
-  .mreza {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(0.75rem, 1.4vw, 1.5rem);
-  }
-
-  .mreza > * {
-    grid-column: 1 / -1;
-  }
-
-  .papir {
-    color-scheme: light;
-    background: var(--papir);
-    color: var(--mastilo);
-  }
-
-  /* Dugme: jedan oblik na celom sajtu. */
-  .dugme {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3.25rem;
-    padding: 0.75rem 1.5rem;
-    background: var(--zad);
-    color: var(--mastilo);
-    font-weight: 600;
-    text-align: center;
-    transition:
-      background-color 0.2s var(--ease),
-      transform 0.2s var(--ease);
-  }
-
-  .dugme:hover {
-    background: var(--zad-2);
-  }
-
-  .dugme:active {
-    transform: translateY(2px);
-  }
-
-  .dugme[disabled] {
-    opacity: 0.6;
-    pointer-events: none;
-  }
-
-  .papir .dugme:not(.dugme-zad) {
-    background: var(--mastilo);
-    color: var(--papir);
-  }
-
-  .papir .dugme:not(.dugme-zad):hover {
-    background: #2f3b37;
+  .okvir {
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
   .veza {
-    text-decoration-line: underline;
-    text-decoration-thickness: 2px;
+    text-decoration: underline;
+    text-decoration-color: #a9b4b0;
     text-underline-offset: 0.22em;
-    transition: text-decoration-color 0.2s var(--ease);
+    transition: color 150ms, text-decoration-color 150ms;
   }
 
   .veza:hover {
-    text-decoration-color: transparent;
+    color: var(--color-akcenat);
+    text-decoration-color: currentColor;
   }
 
-  /* Red u spisku koji je ceo link. */
-  .red {
-    background: var(--podloga-2);
-    transition:
-      background-color 0.25s var(--ease),
-      color 0.25s var(--ease);
+  .dugme {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: 0.375rem;
+    background: var(--color-akcenat);
+    padding: 0.5rem 1.125rem;
+    color: #fff;
+    font-weight: 500;
+    transition: background-color 150ms;
   }
 
-  .red:hover,
-  .red:focus-visible {
-    background: var(--papir);
-    color: var(--mastilo);
+  .dugme:hover {
+    background: var(--color-mastilo);
   }
 
-  .red .red-tiho {
-    color: var(--bledo);
-    transition: color 0.25s var(--ease);
-  }
-
-  .red:hover .red-tiho,
-  .red:focus-visible .red-tiho {
-    color: var(--mastilo-2);
-  }
-
-  /* Fascikla: jezičak sa kosim ramenima i telo ispod njega. */
-  .jezicak {
-    margin-bottom: -1px;
-    clip-path: polygon(0.9rem 0, calc(100% - 0.9rem) 0, 100% 100%, 0 100%);
-  }
-
-  /* Otcepljena ivica lista. */
-  .cik-cak {
-    padding-bottom: calc(var(--zub) + 1.5rem);
-    --zub: 14px;
-    clip-path: polygon(
-      0 0, 100% 0, 100% calc(100% - var(--zub)),
-      95% 100%, 90% calc(100% - var(--zub)), 85% 100%, 80% calc(100% - var(--zub)),
-      75% 100%, 70% calc(100% - var(--zub)), 65% 100%, 60% calc(100% - var(--zub)),
-      55% 100%, 50% calc(100% - var(--zub)), 45% 100%, 40% calc(100% - var(--zub)),
-      35% 100%, 30% calc(100% - var(--zub)), 25% 100%, 20% calc(100% - var(--zub)),
-      15% 100%, 10% calc(100% - var(--zub)), 5% 100%, 0 calc(100% - var(--zub))
-    );
-  }
-
-  /* Korak u crtežu toka: strelica na računaru, blok sa vrhom nadole na telefonu. */
-  .korak {
-    --vrh: 14px;
-    clip-path: polygon(0 0, 50% var(--vrh), 100% 0, 100% calc(100% - var(--vrh)), 50% 100%, 0 calc(100% - var(--vrh)));
-    padding: calc(var(--vrh) + 0.7rem) 1rem;
-    text-align: center;
-  }
-
-  .korak:first-child {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--vrh)), 50% 100%, 0 calc(100% - var(--vrh)));
-  }
-
-  .korak + .korak {
-    margin-top: -6px;
-  }
-
-  @media (min-width: 1024px) {
-    .korak {
-      --vrh: 22px;
-      clip-path: polygon(0 0, calc(100% - var(--vrh)) 0, 100% 50%, calc(100% - var(--vrh)) 100%, 0 100%, var(--vrh) 50%);
-      display: flex;
-      align-items: center;
-      min-height: 7rem;
-      padding: 1rem calc(var(--vrh) + 0.75rem) 1rem calc(var(--vrh) + 1rem);
-      text-align: left;
-    }
-
-    .korak:first-child {
-      clip-path: polygon(0 0, calc(100% - var(--vrh)) 0, 100% 50%, calc(100% - var(--vrh)) 100%, 0 100%);
-      padding-left: 1.25rem;
-    }
-
-    .korak + .korak {
-      margin-top: 0;
-      margin-left: calc(var(--vrh) * -1 + 6px);
-    }
-  }
-
-  /* Ćelija „Sada“ popunjava se sleva nadesno, kao kad program upiše red. */
-  .popuni {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .popuni::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--zad);
-    transform-origin: left;
+  .dugme:disabled {
+    background: var(--color-tiho);
   }
 
   .polje {
     width: 100%;
-    background: var(--papir-2);
-    color: var(--mastilo);
-    padding: 0.8rem 1rem;
-    border: 0;
-    border-bottom: 3px solid var(--mastilo-2);
-    border-radius: 0;
-  }
-
-  .polje:focus-visible {
-    outline: 3px solid var(--mastilo);
-    outline-offset: 0;
+    min-height: 2.75rem;
+    border: 1px solid #8a9490;
+    border-radius: 0.375rem;
+    background: #fff;
+    padding: 0.5rem 0.75rem;
   }
 
   .polje::placeholder {
-    color: var(--mastilo-2);
+    color: #6c7672;
   }
 
   .polje[aria-invalid="true"] {
-    border-bottom-color: var(--greska);
-  }
-}
-
-/*
- * Fascikle: svaka je dugme (jezičak) i telo ispod njega. Na telefonu idu jedna
- * ispod druge, a na računaru su svi jezičci u jednom redu, iznad otvorenog tela.
- */
-.fascikle {
-  display: grid;
-  gap: 0.375rem;
-}
-
-.fascikla-telo[data-zatvorena] {
-  display: none;
-}
-
-@media (min-width: 1100px) {
-  .fascikle {
-    /* Širina jezička prati dužinu naziva, da svaki stane u jedan red. */
-    grid-template-columns: repeat(5, auto);
-    gap: 0;
-  }
-
-  .fascikla-naslov {
-    grid-row: 1;
-  }
-
-  .fascikla-telo {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    min-height: 34rem;
-  }
-}
-
-/* Pokret: samo kad ga posetilac ne isključuje; bez podrške sadržaj stoji. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  @keyframes ulaz {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-  }
-
-  /* Uz skrol se tekst samo pomera, nikad ne nestaje: strana mora da bude
-     čitljiva i kad je neko snimi ili odštampa u celini. */
-  @keyframes podizanje {
-    from {
-      transform: translateY(22px);
-    }
-  }
-
-  @keyframes ulaz-slike {
-    from {
-      transform: scale(1.06);
-    }
-  }
-
-  @keyframes popuni {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
-  .prvi {
-    animation: ulaz 0.7s var(--ease) both;
-    animation-delay: calc(var(--k, 0) * 80ms);
-  }
-
-  .prva-slika {
-    animation: ulaz-slike 1.6s var(--ease) both;
-  }
-
-  @supports (animation-timeline: view()) {
-    .ulaz {
-      animation: podizanje linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 220px;
-    }
-
-    .popuni::before {
-      animation: popuni linear both;
-      animation-timeline: view();
-      animation-range: entry 40px entry 280px;
-    }
-
-    .klizi {
-      animation: ulaz-slike linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 60%;
-    }
-  }
-}
-
-@media print {
-  body {
-    background: #fff;
-    color: #000;
+    border-color: var(--color-greska);
   }
 }

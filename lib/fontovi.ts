@@ -1,9 +1,8 @@
-import { Piazzolla } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 
 /** Jedan font za ceo sajt. Otvorena licenca (OFL), ima sva naša slova. */
-export const piazzolla = Piazzolla({
-  variable: "--font-piazzolla",
+export const font = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin", "latin-ext"],
-  axes: ["opsz"],
   display: "swap",
 });

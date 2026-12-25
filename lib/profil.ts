@@ -1,4 +1,5 @@
 import type { Spisak, Tekst } from "./i18n";
+import type { OblastId } from "./oblasti";
 
 /**
  * Jedini izvor činjenica o Mihajlu (metapodaci, JSON-LD, O meni, kontakt,
@@ -143,9 +144,11 @@ export const govorniJezici: { jezik: Tekst; nivo: Tekst }[] = [
   { jezik: { sr: "Engleski", en: "English" }, nivo: { sr: "C1", en: "C1" } },
 ];
 
-export const vestine: { naziv: Tekst; stavke: Spisak }[] = [
+/** `oblast` je strana na kojoj se vidi više o toj grupi veština. */
+export const vestine: { naziv: Tekst; oblast?: OblastId; stavke: Spisak }[] = [
   {
     naziv: { sr: "Automatizacija i AI", en: "Automation and AI" },
+    oblast: "automatizacija",
     stavke: {
       sr: ["Claude Code", "Claude API", "n8n", "Python"],
       en: ["Claude Code", "Claude API", "n8n", "Python"],
@@ -153,20 +156,23 @@ export const vestine: { naziv: Tekst; stavke: Spisak }[] = [
   },
   {
     naziv: { sr: "Poslovni procesi", en: "Business processes" },
+    oblast: "procesi",
     stavke: {
-      sr: ["Razgovor sa korisnicima", "Specifikacija", "Poslovna pravila", "Puštanje u rad", "Obuka"],
-      en: ["User interviews", "Specification", "Business rules", "Go-live", "Training"],
+      sr: ["Razgovor sa korisnicima", "specifikacija", "poslovna pravila", "puštanje u rad", "obuka"],
+      en: ["User interviews", "specification", "business rules", "go-live", "training"],
     },
   },
   {
     naziv: { sr: "Podaci", en: "Data" },
+    oblast: "podaci",
     stavke: {
-      sr: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML, CSV i PDF", "Izvozi iz ERP-a"],
+      sr: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML, CSV i PDF", "izvozi iz ERP-a"],
       en: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Excel", "XML, CSV and PDF", "ERP exports"],
     },
   },
   {
     naziv: { sr: "Programiranje", en: "Programming" },
+    oblast: "razvoj",
     stavke: {
       sr: ["JavaScript", "TypeScript", "Python", "Java", "React", "Next.js", "Node.js", "HTML i CSS"],
       en: ["JavaScript", "TypeScript", "Python", "Java", "React", "Next.js", "Node.js", "HTML and CSS"],
@@ -174,6 +180,7 @@ export const vestine: { naziv: Tekst; stavke: Spisak }[] = [
   },
   {
     naziv: { sr: "Bezbednost i cloud", en: "Security and cloud" },
+    oblast: "bezbednost",
     stavke: {
       sr: ["Microsoft Azure", "Microsoft Sentinel", "Microsoft Defender", "Entra ID", "SIEM i XDR", "Cloudflare", "Vercel"],
       en: ["Microsoft Azure", "Microsoft Sentinel", "Microsoft Defender", "Entra ID", "SIEM and XDR", "Cloudflare", "Vercel"],

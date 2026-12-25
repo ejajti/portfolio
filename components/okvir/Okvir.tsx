@@ -1,7 +1,7 @@
 import Podnozje from "./Podnozje";
 import Zaglavlje from "./Zaglavlje";
-import { tekstovi } from "@/lib/tekstovi";
 import type { Jezik, Strana, Tekst } from "@/lib/i18n";
+import { tekstovi } from "@/lib/tekstovi";
 
 interface OkvirProps {
   jezik: Jezik;
@@ -11,7 +11,7 @@ interface OkvirProps {
   children: React.ReactNode;
 }
 
-/** Zajednički okvir svake strane: zaglavlje, sadržaj i podnožje. */
+/** Zajednički okvir svake strane: zaglavlje, sadržaj i kontakt na dnu. */
 export default function Okvir({ jezik, putanja, strana, children }: OkvirProps) {
   return (
     <>
@@ -22,7 +22,7 @@ export default function Okvir({ jezik, putanja, strana, children }: OkvirProps) 
         {tekstovi[jezik].nav.preskoci}
       </a>
       <Zaglavlje jezik={jezik} putanja={putanja} strana={strana} />
-      <main id="sadrzaj" tabIndex={-1} className="outline-none">
+      <main id="sadrzaj" tabIndex={-1} className="okvir outline-none">
         {children}
       </main>
       <Podnozje jezik={jezik} />

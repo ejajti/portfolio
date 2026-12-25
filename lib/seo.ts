@@ -51,7 +51,7 @@ export function osobaJsonLd(jezik: Jezik) {
     name: IME,
     description: OPIS[jezik],
     url: BASE_URL,
-    image: `${BASE_URL}/slike/mihajlo-stamenkovic.jpg`,
+    image: `${BASE_URL}/slike/portret.jpg`,
     email: `mailto:${EMAIL}`,
     address: {
       "@type": "PostalAddress",
