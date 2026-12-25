@@ -2,12 +2,17 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   turbopack: {
-    // Next.js je detektovao dodatni lockfile van projekta (npr. u C:\Users\<user>)
-    // i pogrešno nagađao workspace root. Eksplicitno fiksiramo root na ovaj
-    // direktorijum da build bude deterministički i lokalno i na Vercel-u.
+    // Eksplicitan root da build bude isti lokalno i na Vercel-u, i kad van
+    // projekta postoji drugi lockfile.
     root: path.join(__dirname),
+  },
+  experimental: {
+    // Dva korenska layout-a (srpski i engleski) nemaju zajednički okvir za 404.
+    globalNotFound: true,
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
   },
 };
 

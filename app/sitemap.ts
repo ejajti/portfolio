@@ -1,34 +1,28 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://stamenkovicc.com";
+import { jezici, putanjaOblasti, putanjaProjekta, rute, type Tekst } from "@/lib/i18n";
+import { oblasti } from "@/lib/oblasti";
+import { BASE_URL } from "@/lib/profil";
+import { projects } from "@/lib/projects-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const strane: { putanja: Tekst; priority: number }[] = [
+    { putanja: rute.pocetna, priority: 1 },
+    { putanja: rute.projekti, priority: 0.8 },
+    { putanja: rute.oMeni, priority: 0.8 },
+    { putanja: rute.kontakt, priority: 0.5 },
+    ...oblasti.map((o) => ({ putanja: putanjaOblasti(o.slug), priority: 0.7 })),
+    ...projects.map((p) => ({ putanja: putanjaProjekta(p.slug), priority: 0.6 })),
+  ];
   const lastModified = new Date();
 
-  return [
-    {
-      url: BASE_URL,
+  return strane.flatMap(({ putanja, priority }) =>
+    jezici.map((jezik) => ({
+      url: `${BASE_URL}${putanja[jezik]}`,
       lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/o-meni`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/projekti`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/kontakt`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.5,
-    },
-  ];
+      priority,
+      alternates: {
+        languages: { sr: `${BASE_URL}${putanja.sr}`, en: `${BASE_URL}${putanja.en}` },
+      },
+    }))
+  );
 }

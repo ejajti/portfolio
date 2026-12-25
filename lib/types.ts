@@ -1,17 +1,9 @@
-/**
- * Deljeni tipovi za kontakt formu.
- */
+/** Deljeni tipovi za kontakt formu. */
+export const TIPOVI_INTERESOVANJA = ["posao", "pitanje", "drugo"] as const;
 
 /** Vrednosti polja `tip_interesovanja` u kontakt formi. */
-export type TipInteresovanja = "posao" | "pitanje" | "drugo";
+export type TipInteresovanja = (typeof TIPOVI_INTERESOVANJA)[number];
 
-export const TIPOVI_INTERESOVANJA: { value: TipInteresovanja; label: string }[] = [
-  { value: "posao", label: "Imam otvorenu poziciju" },
-  { value: "pitanje", label: "Imam pitanje o projektu" },
-  { value: "drugo", label: "Nešto drugo" },
-];
-
-/** Struktura poruke iz kontakt forme. */
 export interface Poruka {
   ime: string;
   email: string;
@@ -20,16 +12,13 @@ export interface Poruka {
 }
 
 /** Greške po polju, vraćene iz validacije forme. */
-export interface KontaktFormErrors {
-  ime?: string;
-  email?: string;
-  poruka?: string;
-  tip_interesovanja?: string;
-}
+export type KontaktFormErrors = Partial<Record<keyof Poruka, string>>;
 
 /** Stanje koje `posaljiPoruku` Server Action vraća `useActionState` hook-u. */
 export interface KontaktFormState {
   success: boolean;
   message: string;
   errors?: KontaktFormErrors;
+  /** Uneto se vraća da posetilac posle greške ne kuca sve ponovo. */
+  values?: Poruka;
 }
